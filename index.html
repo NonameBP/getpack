@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1D9E75">
+<meta name="description" content="Smart packing checklist tailored to your trip type, duration and group. Works offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PackPlanner">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Trip Packing Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f3ef;color:#1a1a18;min-height:100vh;padding:2rem 1rem}
+.app{max-width:720px;margin:0 auto;padding-bottom:3rem}
+.header{text-align:center;margin-bottom:2rem}
+.header h1{font-size:26px;font-weight:600;color:#1a1a18;letter-spacing:-0.5px}
+.header p{font-size:14px;color:#6b6b67;margin-top:6px}
+.steps{display:flex;margin-bottom:2rem;border:1px solid #ddddd8;border-radius:12px;overflow:hidden}
+.step-dot{flex:1;padding:10px 0;text-align:center;font-size:12px;color:#9b9b97;background:#eeeeed;border-right:1px solid #ddddd8;transition:all .2s}
+.step-dot:last-child{border-right:none}
+.step-dot.active{background:#fff;color:#1a1a18;font-weight:600}
+.step-dot.done{color:#0f6e56;background:#fff}
+.card{background:#fff;border:1px solid #ddddd8;border-radius:12px;padding:1.5rem}
+.section-title{font-size:18px;font-weight:600;color:#1a1a18;margin-bottom:1.25rem}
+.field{margin-bottom:1.25rem}
+.field label{display:block;font-size:13px;color:#6b6b67;margin-bottom:8px;font-weight:500}
+.field-row{display:flex;align-items:center;gap:12px}
+.num-ctrl{display:flex;align-items:center;border:1px solid #c8c8c3;border-radius:8px;overflow:hidden}
+.num-btn{width:36px;height:36px;border:none;background:#f4f3ef;color:#1a1a18;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
+.num-btn:hover{background:#e8e7e3}
+.num-val{width:48px;height:36px;text-align:center;font-size:15px;font-weight:600;color:#1a1a18;border:none;border-left:1px solid #ddddd8;border-right:1px solid #ddddd8;background:#fff;outline:none}
+.val-label{font-size:13px;color:#6b6b67}
+.luggage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lug-card{border:1px solid #ddddd8;border-radius:8px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;background:#f4f3ef}
+.lug-card:hover{border-color:#a0a09b}
+.lug-card.selected{border-color:#ba7517;background:#faeeda;color:#633806}
+.lug-card .lug-icon{font-size:22px;margin-bottom:4px}
+.lug-card .lug-name{font-size:12px;font-weight:600}
+.trip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.trip-card{border:1px solid #ddddd8;border-radius:12px;padding:1rem;cursor:pointer;transition:all .15s;background:#f4f3ef}
+.trip-card:hover{border-color:#a0a09b}
+.trip-card.selected{border:2px solid #1d9e75;background:#e1f5ee}
+.trip-card .t-icon{font-size:28px;margin-bottom:8px}
+.trip-card .t-name{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:4px}
+.trip-card .t-desc{font-size:12px;color:#6b6b67}
+.toggle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.toggle-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ddddd8;border-radius:8px;cursor:pointer;background:#f4f3ef;transition:all .15s}
+.toggle-item.on{border-color:#185fa5;background:#e6f1fb}
+.toggle-item .t-label{font-size:13px;color:#1a1a18}
+.toggle-check{width:18px;height:18px;border:1.5px solid #c8c8c3;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;font-size:11px;color:#fff;font-weight:700}
+.toggle-item.on .toggle-check{background:#185fa5;border-color:#185fa5}
+.btn-row{display:flex;gap:10px;margin-top:1.5rem;justify-content:space-between}
+.btn{height:38px;padding:0 20px;border-radius:8px;font-size:14px;cursor:pointer;transition:all .15s;font-family:inherit}
+.btn-secondary{background:transparent;border:1px solid #c8c8c3;color:#1a1a18}
+.btn-secondary:hover{background:#f4f3ef}
+.btn-primary{background:#1d9e75;border:none;color:#fff;font-weight:600}
+.btn-primary:hover{background:#0f6e56}
+.btn-primary:active{transform:scale(0.98)}
+.btn-primary:disabled{background:#ddddd8;color:#9b9b97;cursor:not-allowed}
+.progress-bar{height:6px;background:#eeeeed;border-radius:3px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:#1d9e75;border-radius:3px;transition:width .3s}
+.cat-block{margin-bottom:1.25rem;background:#fff;border:1px solid #ddddd8;border-radius:12px;overflow:hidden}
+.cat-header{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;background:#f9f9f7}
+.cat-icon{font-size:16px}
+.cat-name{font-size:14px;font-weight:600;color:#1a1a18}
+.cat-count{margin-left:auto;font-size:12px;color:#6b6b67;background:#eeeeed;padding:2px 8px;border-radius:10px}
+.cat-toggle{font-size:11px;color:#9b9b97;margin-left:6px}
+.item-list{padding:8px 10px 10px}
+.item-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#f9f9f7;margin-bottom:4px;transition:background .1s}
+.item-row.checked{background:#f0f0ee;opacity:.7}
+.item-row input[type=checkbox]{width:16px;height:16px;accent-color:#1d9e75;cursor:pointer;flex-shrink:0}
+.item-row .i-name{font-size:13px;color:#1a1a18;flex:1}
+.item-row.checked .i-name{text-decoration:line-through;color:#9b9b97}
+.item-row .i-qty{font-size:11px;color:#6b6b67;background:#fff;border:1px solid #ddddd8;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.item-row .del-btn{cursor:pointer;font-size:11px;color:#c8c8c3;padding:2px 4px;border-radius:4px;transition:color .15s}
+.item-row .del-btn:hover{color:#e24b4a}
+.add-item-row{display:flex;gap:8px;margin-top:6px}
+.add-item-input{flex:1;height:34px;padding:0 10px;border:1px solid #c8c8c3;border-radius:8px;font-size:13px;background:#fff;color:#1a1a18;font-family:inherit;outline:none}
+.add-item-input:focus{border-color:#1d9e75}
+.add-item-btn{height:34px;padding:0 14px;background:#1d9e75;border:none;color:#fff;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600}
+.add-item-btn:hover{background:#0f6e56}
+.summary-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
+.s-card{background:#fff;border:1px solid #ddddd8;border-radius:8px;padding:12px;text-align:center}
+.s-card .s-val{font-size:22px;font-weight:700;color:#1a1a18}
+.s-card .s-lbl{font-size:11px;color:#6b6b67;margin-top:2px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.filter-btn{height:28px;padding:0 12px;font-size:12px;border:1px solid #c8c8c3;border-radius:14px;background:#fff;color:#6b6b67;cursor:pointer;font-family:inherit;transition:all .15s}
+.filter-btn:hover{border-color:#888}
+.filter-btn.active{background:#1d9e75;border-color:#1d9e75;color:#fff;font-weight:600}
+.hidden{display:none}
+.climate-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.clim-btn{height:32px;padding:0 14px;font-size:13px;border:1px solid #c8c8c3;border-radius:16px;background:#f4f3ef;color:#6b6b67;cursor:pointer;transition:all .15s;font-family:inherit}
+.clim-btn.sel{background:#e6f1fb;border-color:#185fa5;color:#0c447c;font-weight:600}
+@media(max-width:500px){
+  .trip-grid{grid-template-columns:1fr}
+  .luggage-grid{grid-template-columns:1fr 1fr}
+  .toggle-grid{grid-template-columns:1fr}
+  .steps .step-dot{font-size:10px;padding:8px 2px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+  <h1>✈️ Trip Packing Planner</h1>
+  <p>Smart checklist tailored to your trip</p>
+</div>
+
+<div class="steps">
+  <div class="step-dot active" data-s="1">1. Trip details</div>
+  <div class="step-dot" data-s="2">2. Trip type</div>
+  <div class="step-dot" data-s="3">3. Extras</div>
+  <div class="step-dot" data-s="4">4. Packing list</div>
+</div>
+
+<div id="s1" class="card">
+  <div class="section-title">Tell me about your trip</div>
+  <div class="field">
+    <label>How many days are you traveling?</label>
+    <div class="field-row">
+      <div class="num-ctrl">
+        <button class="num-btn" onclick="adjust('days',-1)">−</button>
+        <input class="num-val" id="days-val" type="text" value="5" readonly>
+        <button class="num-btn" onclick="adjust('days',1)">+</button>
+      </div>
+      <span class="val-label" id="days-label">5 nights</span>
+    </div>
+  </div>
+  <div class="field">
+    <label>How many people are traveling?</label>
+    <div class="field-row">
+      <div class="num-ctrl">
+        <button class="num-btn" onclick="adjust('people',-1)">−</button>
+        <input class="num-val" id="people-val" type="text" value="2" readonly>
+        <button class="num-btn" onclick="adjust('people',1)">+</button>
+      </div>
+      <span class="val-label" id="people-label">adults</span>
+    </div>
+  </div>
+  <div class="field">
+    <label>Children traveling with you?</label>
+    <div class="field-row">
+      <div class="num-ctrl">
+        <button class="num-btn" onclick="adjust('children',-1)">−</button>
+        <input class="num-val" id="children-val" type="text" value="0" readonly>
+        <button class="num-btn" onclick="adjust('children',1)">+</button>
+      </div>
+      <span class="val-label">children (under 12)</span>
+    </div>
+  </div>
+  <div class="field">
+    <label>What luggage are you taking?</label>
+    <div class="luggage-grid">
+      <div class="lug-card selected" data-lug="carry-on" onclick="selectLug(this)">
+        <div class="lug-icon">🎒</div><div class="lug-name">Carry-on only</div>
+      </div>
+      <div class="lug-card" data-lug="one-checked" onclick="selectLug(this)">
+        <div class="lug-icon">🧳</div><div class="lug-name">1 checked bag</div>
+      </div>
+      <div class="lug-card" data-lug="multi-checked" onclick="selectLug(this)">
+        <div class="lug-icon">🏷️</div><div class="lug-name">2+ checked bags</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="justify-content:flex-end">
+    <button class="btn btn-primary" onclick="goStep(2)">Continue →</button>
+  </div>
+</div>
+
+<div id="s2" class="card hidden">
+  <div class="section-title">What kind of trip is it?</div>
+  <div class="trip-grid">
+    <div class="trip-card" data-trip="sightseeing" onclick="selectTrip(this)"><div class="t-icon">🏛️</div><div class="t-name">Sightseeing & Culture</div><div class="t-desc">Cities, museums, walking tours</div></div>
+    <div class="trip-card" data-trip="beach" onclick="selectTrip(this)"><div class="t-icon">🏖️</div><div class="t-name">Beach & Relaxation</div><div class="t-desc">Sun, sea, swimming, resort</div></div>
+    <div class="trip-card" data-trip="bike" onclick="selectTrip(this)"><div class="t-icon">🚴</div><div class="t-name">Bike Tour</div><div class="t-desc">Road cycling or mountain bike</div></div>
+    <div class="trip-card" data-trip="mountain" onclick="selectTrip(this)"><div class="t-icon">⛰️</div><div class="t-name">Mountaineering & Hiking</div><div class="t-desc">Trails, altitude, wilderness</div></div>
+    <div class="trip-card" data-trip="business" onclick="selectTrip(this)"><div class="t-icon">💼</div><div class="t-name">Business Travel</div><div class="t-desc">Meetings, conferences, work</div></div>
+    <div class="trip-card" data-trip="roadtrip" onclick="selectTrip(this)"><div class="t-icon">🚗</div><div class="t-name">Road Trip</div><div class="t-desc">Driving, camping, exploring</div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(1)">← Back</button>
+    <button class="btn btn-primary" id="btn-s2" onclick="goStep(3)" disabled>Continue →</button>
+  </div>
+</div>
+
+<div id="s3" class="card hidden">
+  <div class="section-title">A few more details</div>
+  <div class="field">
+    <label>Expected climate</label>
+    <div class="climate-row">
+      <button class="clim-btn sel" data-c="warm" onclick="selectClimate(this)">Warm / Mediterranean</button>
+      <button class="clim-btn" data-c="hot" onclick="selectClimate(this)">Hot / Tropical</button>
+      <button class="clim-btn" data-c="mild" onclick="selectClimate(this)">Mild / Temperate</button>
+      <button class="clim-btn" data-c="cold" onclick="selectClimate(this)">Cold / Winter</button>
+      <button class="clim-btn" data-c="variable" onclick="selectClimate(this)">Variable / Mixed</button>
+    </div>
+  </div>
+  <div class="field">
+    <label>Optional extras — select all that apply</label>
+    <div class="toggle-grid">
+      <div class="toggle-item" data-key="formal" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-formal"></div><span class="t-label">Formal dinner / dress code</span></div>
+      <div class="toggle-item" data-key="hiking" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-hiking"></div><span class="t-label">Day hikes included</span></div>
+      <div class="toggle-item" data-key="camping" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-camping"></div><span class="t-label">Camping overnight</span></div>
+      <div class="toggle-item" data-key="water" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-water"></div><span class="t-label">Water sports / snorkeling</span></div>
+      <div class="toggle-item" data-key="gym" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-gym"></div><span class="t-label">Working out / gym</span></div>
+      <div class="toggle-item" data-key="photography" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-photography"></div><span class="t-label">Photography / camera gear</span></div>
+      <div class="toggle-item" data-key="work" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-work"></div><span class="t-label">Remote work / laptop</span></div>
+      <div class="toggle-item" data-key="medical" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-medical"></div><span class="t-label">Special medical needs</span></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
+    <button class="btn btn-primary" onclick="buildList()">Build my list →</button>
+  </div>
+</div>
+
+<div id="s4" class="hidden">
+  <div class="summary-bar" id="summary-bar"></div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="filter-row" id="filter-row"></div>
+  <div id="checklist-body"></div>
+  <div class="btn-row" style="margin-top:1.5rem">
+    <button class="btn btn-secondary" onclick="goStep(3)">← Edit trip</button>
+    <button class="btn btn-primary" onclick="resetAll()">Start over ↺</button>
+  </div>
+</div>
+</div>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(e=>console.log('SW error',e));
+  });
+}
+
+var S={days:5,people:2,children:0,luggage:'carry-on',trip:'',climate:'warm',extras:{},filterCat:'all',categories:{}};
+var collapsed={};
+
+function adjust(k,d){
+  var limits={days:[1,60],people:[1,20],children:[0,10]};
+  var lim=limits[k];
+  S[k]=Math.max(lim[0],Math.min(lim[1],S[k]+d));
+  document.getElementById(k+'-val').value=S[k];
+  if(k==='days')document.getElementById('days-label').textContent=S[k]+' night'+(S[k]===1?'':'s');
+  if(k==='people')document.getElementById('people-label').textContent=S[k]===1?'adult':'adults';
+}
+function selectLug(el){document.querySelectorAll('.lug-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');S.luggage=el.dataset.lug;}
+function selectTrip(el){document.querySelectorAll('.trip-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');S.trip=el.dataset.trip;document.getElementById('btn-s2').disabled=false;}
+function selectClimate(el){document.querySelectorAll('.clim-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');S.climate=el.dataset.c;}
+function toggleExtra(el){el.classList.toggle('on');var k=el.dataset.key;S.extras[k]=el.classList.contains('on');document.getElementById('chk-'+k).textContent=el.classList.contains('on')?'✓':'';}
+function goStep(n){[1,2,3,4].forEach(i=>{var el=document.getElementById('s'+i);if(el)el.classList.add('hidden');var dot=document.querySelector('[data-s="'+i+'"]');if(dot){dot.classList.remove('active','done');}});var el=document.getElementById('s'+n);if(el)el.classList.remove('hidden');document.querySelectorAll('.step-dot').forEach(d=>{var si=parseInt(d.dataset.s);if(si<n)d.classList.add('done');else if(si===n)d.classList.add('active');});window.scrollTo({top:0,behavior:'smooth'});}
+
+function buildList(){
+  var d=S.days,p=S.people,cl=S.climate,ex=S.extras,lug=S.luggage,trip=S.trip;
+  var cats={};
+  function add(cat,name,q){if(!cats[cat])cats[cat]=[];cats[cat].push({id:cat+'_'+cats[cat].length,name:name,qty:q||'',checked:false});}
+  var clothDays=lug==='carry-on'?Math.min(d,7):d;
+  add('Documents','Passport / national ID','');add('Documents','Flight / train tickets','');add('Documents','Travel insurance documents','');add('Documents','Hotel & booking confirmations','');add('Documents','Emergency contacts list','');
+  if(trip==='business')add('Documents','Business cards','');
+  add('Money & Cards','Credit & debit cards','');add('Money & Cards','Local cash',d+' days');add('Money & Cards','Travel wallet / money belt','');
+  if(trip==='beach'){add('Clothing','Swimsuit',Math.min(3,p+1)+'×');add('Clothing','Beach cover-up / sarong','');add('Clothing','Light summer tops',Math.ceil(clothDays/2)+'×');add('Clothing','Shorts / light trousers','');}
+  else if(trip==='bike'){add('Clothing','Cycling jersey',Math.ceil(clothDays/2)+'×');add('Clothing','Cycling bib shorts',Math.ceil(clothDays/2)+'×');add('Clothing','Casual clothes (off-bike)','2×');add('Clothing','Windproof jacket','');add('Clothing','Rain jacket','');}
+  else if(trip==='mountain'){add('Clothing','Moisture-wicking base layer','2×');add('Clothing','Insulating mid-layer','1×');add('Clothing','Waterproof shell jacket','');add('Clothing','Trekking pants','2×');add('Clothing','Camp / hut casual clothes','');}
+  else if(trip==='business'){add('Clothing','Business suit / blazer','');add('Clothing','Dress shirts / blouses',d+'×');add('Clothing','Dress pants / skirt','2×');add('Clothing','Smart casual outfit','');}
+  else if(trip==='roadtrip'){add('Clothing','Comfortable everyday clothes',clothDays+' sets');add('Clothing','Warm layer / hoodie','');add('Clothing','Rainproof jacket','');}
+  else{add('Clothing','Casual tops',Math.ceil(clothDays/2)+'×');add('Clothing','Comfortable pants / jeans','2×');add('Clothing','Light jacket / cardigan','');}
+  add('Clothing','Underwear',clothDays+' pairs');add('Clothing','Socks',clothDays+' pairs');
+  if(cl==='cold'||cl==='variable'){add('Clothing','Warm coat / jacket','');add('Clothing','Gloves & scarf','');add('Clothing','Thermal underlayer','');}
+  if(ex.formal){add('Clothing','Smart evening outfit','');add('Clothing','Dress shoes','');}
+  if(ex.gym)add('Clothing','Gym / workout clothes','2×');
+  if(trip==='bike'){add('Footwear','Cycling shoes','');add('Footwear','Casual shoes','');add('Footwear','Sandals','');}
+  else if(trip==='mountain'){add('Footwear','Hiking boots (broken in!)','');add('Footwear','Camp sandals / crocs','');if(cl==='cold')add('Footwear','Gaiters','');}
+  else if(trip==='beach'){add('Footwear','Flip flops / sandals','');add('Footwear','Water shoes','');add('Footwear','Walking shoes','');}
+  else if(trip==='business'){add('Footwear','Dress shoes','');add('Footwear','Smart casual shoes','');}
+  else{add('Footwear','Comfortable walking shoes','');add('Footwear','Sandals / light shoes','');if(cl==='cold')add('Footwear','Waterproof boots','');}
+  add('Toiletries','Toothbrush + toothpaste','');add('Toiletries','Deodorant','');add('Toiletries','Shampoo & conditioner',lug==='carry-on'?'(100ml)':'');add('Toiletries','Body wash / soap','');add('Toiletries','Razor + shaving gel','');add('Toiletries','Moisturiser / lip balm','');add('Toiletries','Perfume / cologne',lug==='carry-on'?'(≤100ml)':'');
+  if(trip==='beach'||cl==='hot'||cl==='warm'){add('Toiletries','Sunscreen SPF 50+','');add('Toiletries','After-sun lotion','');}
+  if(S.children>0){add('Toiletries','Kids shampoo & wash','');add('Toiletries','Nappy cream / baby products','');}
+  add('Health & Safety','Travel first aid kit','');add('Health & Safety','Pain relievers (paracetamol/ibuprofen)','');add('Health & Safety','Antihistamines','');add('Health & Safety','Stomach remedies (Imodium etc.)','');add('Health & Safety','Prescription medications',d+'-day supply');add('Health & Safety','Hand sanitiser','');
+  if(trip==='mountain'){add('Health & Safety','Altitude pills (if needed)','');add('Health & Safety','Blister care / moleskin','');add('Health & Safety','Emergency whistle','');}
+  if(ex.medical){add('Health & Safety','Medical devices / equipment','');add('Health & Safety',"Doctor's letter (for customs)",'');}
+  add('Electronics','Phone + charger','');add('Electronics','Power bank','');add('Electronics','Universal travel adapter','');
+  if(ex.work||trip==='business'){add('Electronics','Laptop + charger','');add('Electronics','Laptop bag / sleeve','');add('Electronics','USB hub / dongles','');}
+  if(ex.photography){add('Electronics','Camera body','');add('Electronics','Lenses','2×');add('Electronics','Memory cards (spare)','');add('Electronics','Camera charger + extra battery','');add('Electronics','Tripod / gorilla pod','');}
+  if(trip==='bike'||trip==='mountain'){add('Electronics','GPS device / head unit','');add('Electronics','Headlamp + spare batteries','');}
+  add('Electronics','Earphones / headphones','');
+  if(trip==='bike'){add('Bike Gear','Helmet','');add('Bike Gear','Cycling gloves','');add('Bike Gear','Sunglasses / sports glasses','');add('Bike Gear','Bike lights (front & rear)','');add('Bike Gear','Bike lock','');add('Bike Gear','Water bottles','2×');add('Bike Gear','Saddle bag','');add('Bike Gear','Repair kit (tubes, tyre levers, pump)','');add('Bike Gear','Chain lube + multi-tool','');add('Bike Gear','High-vis vest / rain cape','');}
+  if(trip==='mountain'||ex.hiking){add('Hiking & Outdoors','Trekking poles','');add('Hiking & Outdoors','Navigation (compass + map)','');add('Hiking & Outdoors','Daypack (20–30L)','');add('Hiking & Outdoors','Water bottles / hydration bladder','');add('Hiking & Outdoors','Water purification tablets','');add('Hiking & Outdoors','High-energy snacks / trail mix','');add('Hiking & Outdoors','Sun hat / brimmed cap','');add('Hiking & Outdoors','Sunglasses (UV protection)','');add('Hiking & Outdoors','Buff / neck gaiter','');if(cl==='cold')add('Hiking & Outdoors','Crampons / microspikes','');}
+  if(ex.camping){add('Camping','Tent','');add('Camping','Sleeping bag (appropriate rating)','');add('Camping','Sleeping mat / pad','');add('Camping','Cooking stove + fuel','');add('Camping','Lightweight cookware set','');add('Camping','Cutlery set','');add('Camping','Food supplies',d+' days');add('Camping','Lighter / matches','');add('Camping','Lantern / camp light','');}
+  if(ex.water||trip==='beach'){add('Water & Beach','Beach towel',p+'×');add('Water & Beach','Waterproof dry bag','');add('Water & Beach','Snorkeling mask + fins (or rent)','');add('Water & Beach','Beach bag / tote','');if(ex.water){add('Water & Beach','Rash guard / UV shirt','');add('Water & Beach','Waterproof phone case','');}}
+  if(trip==='sightseeing'){add('Day Bag','Daypack (15–20L)','');add('Day Bag','Reusable water bottle','');add('Day Bag','Portable umbrella','');add('Day Bag','Sunglasses','');add('Day Bag','Compact guidebook / offline maps','');}
+  else if(trip!='bike'&&trip!='mountain'){add('Day Bag','Daypack / shoulder bag','');add('Day Bag','Reusable water bottle','');add('Day Bag','Compact umbrella','');add('Day Bag','Sunglasses','');}
+  if(S.children>0){add('Kids Essentials','Favourite toy / comfort item','');add('Kids Essentials','Kids first aid & medicines','');add('Kids Essentials','Nappies / pull-ups (if needed)',d+' days');add('Kids Essentials','Kids sunscreen SPF 50+','');add('Kids Essentials','Activity book / colouring kit','');add('Kids Essentials','Snacks for travel day','');add('Kids Essentials','Change of clothes in hand luggage','');}
+  add('Miscellaneous','Luggage lock','');add('Miscellaneous','Luggage tag with contact info','');add('Miscellaneous','Reusable shopping bag','');add('Miscellaneous','Laundry bag','');if(d>7)add('Miscellaneous','Travel laundry soap sheets','');add('Miscellaneous','Snacks for travel day','');add('Miscellaneous','Travel pillow (long flights)','');add('Miscellaneous','Eye mask & earplugs','');
+  S.categories=cats;S.filterCat='all';goStep(4);renderList();
+}
+
+function renderList(){
+  var cats=S.categories,all=0,done=0;
+  Object.values(cats).forEach(items=>items.forEach(i=>{all++;if(i.checked)done++;}));
+  var pct=all>0?Math.round(done/all*100):0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('summary-bar').innerHTML='<div class="s-card"><div class="s-val">'+pct+'%</div><div class="s-lbl">packed</div></div><div class="s-card"><div class="s-val">'+done+'/'+all+'</div><div class="s-lbl">items checked</div></div><div class="s-card"><div class="s-val">'+S.days+'d / '+S.people+'p</div><div class="s-lbl">trip size</div></div>';
+  var catKeys=Object.keys(cats);
+  var html='<button class="filter-btn'+(S.filterCat==='all'?' active':'')+'" onclick="setFilter(\'all\')">All</button>';
+  catKeys.forEach(k=>{html+='<button class="filter-btn'+(S.filterCat===k?' active':'')+'" onclick="setFilter(\''+k+'\')">'+(k.length>12?k.split(' ')[0]:k)+'</button>';});
+  document.getElementById('filter-row').innerHTML=html;
+  var icons={Documents:'📄','Money & Cards':'💳',Clothing:'👕',Footwear:'👟',Toiletries:'🪥','Health & Safety':'💊',Electronics:'🔌','Bike Gear':'🚴','Hiking & Outdoors':'🥾',Camping:'⛺','Water & Beach':'🏄','Day Bag':'🎒','Kids Essentials':'🍼',Miscellaneous:'📦'};
+  var toShow=S.filterCat==='all'?catKeys:[S.filterCat],out='';
+  toShow.forEach(k=>{
+    var items=cats[k],catDone=items.filter(i=>i.checked).length,isCol=collapsed[k];
+    out+='<div class="cat-block"><div class="cat-header" onclick="toggleCat(\''+k+'\')">';
+    out+='<span class="cat-icon">'+(icons[k]||'•')+'</span><span class="cat-name">'+k+'</span><span class="cat-count">'+catDone+'/'+items.length+'</span><span class="cat-toggle">'+(isCol?'▶':'▼')+'</span></div>';
+    if(!isCol){
+      out+='<div class="item-list">';
+      items.forEach(function(item){
+        out+='<div class="item-row'+(item.checked?' checked':'')+'" id="row-'+item.id+'">';
+        out+='<input type="checkbox" '+(item.checked?'checked':'')+' onchange="toggleItem(\''+k+'\',\''+item.id+'\')">';
+        out+='<span class="i-name">'+item.name+'</span>';
+        if(item.qty)out+='<span class="i-qty">'+item.qty+'</span>';
+        out+='<span class="del-btn" onclick="removeItem(\''+k+'\',\''+item.id+'\')">✕</span></div>';
+      });
+      out+='<div class="add-item-row"><input class="add-item-input" id="add-'+k+'" placeholder="Add custom item..." onkeydown="if(event.key===\'Enter\')addItem(\''+k+'\')"><button class="add-item-btn" onclick="addItem(\''+k+'\')">Add</button></div></div>';
+    }
+    out+='</div>';
+  });
+  document.getElementById('checklist-body').innerHTML=out;
+}
+
+function setFilter(k){S.filterCat=k;renderList();}
+function toggleCat(k){collapsed[k]=!collapsed[k];renderList();}
+function toggleItem(cat,id){var item=S.categories[cat].find(i=>i.id===id);if(item)item.checked=!item.checked;renderList();}
+function removeItem(cat,id){S.categories[cat]=S.categories[cat].filter(i=>i.id!==id);renderList();}
+function addItem(cat){var inp=document.getElementById('add-'+cat);var val=inp.value.trim();if(!val)return;S.categories[cat].push({id:cat+'_'+Date.now(),name:val,qty:'',checked:false});inp.value='';renderList();}
+function resetAll(){
+  S={days:5,people:2,children:0,luggage:'carry-on',trip:'',climate:'warm',extras:{},filterCat:'all',categories:{}};collapsed={};
+  document.querySelectorAll('.lug-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector('[data-lug="carry-on"]').classList.add('selected');
+  document.querySelectorAll('.trip-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('btn-s2').disabled=true;
+  document.querySelectorAll('.clim-btn').forEach(b=>b.classList.remove('sel'));
+  document.querySelector('[data-c="warm"]').classList.add('sel');
+  document.querySelectorAll('.toggle-item').forEach(t=>{t.classList.remove('on');t.querySelector('.toggle-check').textContent='';});
+  document.getElementById('days-val').value='5';document.getElementById('people-val').value='2';document.getElementById('children-val').value='0';
+  document.getElementById('days-label').textContent='5 nights';document.getElementById('people-label').textContent='adults';
+  goStep(1);
+}
+</script>
+</body>
+</html>
