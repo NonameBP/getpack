@@ -1,352 +1,702 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1D9E75">
-<meta name="description" content="Smart packing checklist tailored to your trip type, duration and group. Works offline.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#141f36">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PackPlanner">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FlowSense">
+<title>Masszőr Mentor</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Trip Packing Planner</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f3ef;color:#1a1a18;min-height:100vh;padding:2rem 1rem}
-.app{max-width:720px;margin:0 auto;padding-bottom:3rem}
-.header{text-align:center;margin-bottom:2rem}
-.header h1{font-size:26px;font-weight:600;color:#1a1a18;letter-spacing:-0.5px}
-.header p{font-size:14px;color:#6b6b67;margin-top:6px}
-.steps{display:flex;margin-bottom:2rem;border:1px solid #ddddd8;border-radius:12px;overflow:hidden}
-.step-dot{flex:1;padding:10px 0;text-align:center;font-size:12px;color:#9b9b97;background:#eeeeed;border-right:1px solid #ddddd8;transition:all .2s}
-.step-dot:last-child{border-right:none}
-.step-dot.active{background:#fff;color:#1a1a18;font-weight:600}
-.step-dot.done{color:#0f6e56;background:#fff}
-.card{background:#fff;border:1px solid #ddddd8;border-radius:12px;padding:1.5rem}
-.section-title{font-size:18px;font-weight:600;color:#1a1a18;margin-bottom:1.25rem}
-.field{margin-bottom:1.25rem}
-.field label{display:block;font-size:13px;color:#6b6b67;margin-bottom:8px;font-weight:500}
-.field-row{display:flex;align-items:center;gap:12px}
-.num-ctrl{display:flex;align-items:center;border:1px solid #c8c8c3;border-radius:8px;overflow:hidden}
-.num-btn{width:36px;height:36px;border:none;background:#f4f3ef;color:#1a1a18;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
-.num-btn:hover{background:#e8e7e3}
-.num-val{width:48px;height:36px;text-align:center;font-size:15px;font-weight:600;color:#1a1a18;border:none;border-left:1px solid #ddddd8;border-right:1px solid #ddddd8;background:#fff;outline:none}
-.val-label{font-size:13px;color:#6b6b67}
-.luggage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.lug-card{border:1px solid #ddddd8;border-radius:8px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;background:#f4f3ef}
-.lug-card:hover{border-color:#a0a09b}
-.lug-card.selected{border-color:#ba7517;background:#faeeda;color:#633806}
-.lug-card .lug-icon{font-size:22px;margin-bottom:4px}
-.lug-card .lug-name{font-size:12px;font-weight:600}
-.trip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.trip-card{border:1px solid #ddddd8;border-radius:12px;padding:1rem;cursor:pointer;transition:all .15s;background:#f4f3ef}
-.trip-card:hover{border-color:#a0a09b}
-.trip-card.selected{border:2px solid #1d9e75;background:#e1f5ee}
-.trip-card .t-icon{font-size:28px;margin-bottom:8px}
-.trip-card .t-name{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:4px}
-.trip-card .t-desc{font-size:12px;color:#6b6b67}
-.toggle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.toggle-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ddddd8;border-radius:8px;cursor:pointer;background:#f4f3ef;transition:all .15s}
-.toggle-item.on{border-color:#185fa5;background:#e6f1fb}
-.toggle-item .t-label{font-size:13px;color:#1a1a18}
-.toggle-check{width:18px;height:18px;border:1.5px solid #c8c8c3;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;font-size:11px;color:#fff;font-weight:700}
-.toggle-item.on .toggle-check{background:#185fa5;border-color:#185fa5}
-.btn-row{display:flex;gap:10px;margin-top:1.5rem;justify-content:space-between}
-.btn{height:38px;padding:0 20px;border-radius:8px;font-size:14px;cursor:pointer;transition:all .15s;font-family:inherit}
-.btn-secondary{background:transparent;border:1px solid #c8c8c3;color:#1a1a18}
-.btn-secondary:hover{background:#f4f3ef}
-.btn-primary{background:#1d9e75;border:none;color:#fff;font-weight:600}
-.btn-primary:hover{background:#0f6e56}
-.btn-primary:active{transform:scale(0.98)}
-.btn-primary:disabled{background:#ddddd8;color:#9b9b97;cursor:not-allowed}
-.progress-bar{height:6px;background:#eeeeed;border-radius:3px;margin-bottom:1.5rem;overflow:hidden}
-.progress-fill{height:100%;background:#1d9e75;border-radius:3px;transition:width .3s}
-.cat-block{margin-bottom:1.25rem;background:#fff;border:1px solid #ddddd8;border-radius:12px;overflow:hidden}
-.cat-header{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;background:#f9f9f7}
-.cat-icon{font-size:16px}
-.cat-name{font-size:14px;font-weight:600;color:#1a1a18}
-.cat-count{margin-left:auto;font-size:12px;color:#6b6b67;background:#eeeeed;padding:2px 8px;border-radius:10px}
-.cat-toggle{font-size:11px;color:#9b9b97;margin-left:6px}
-.item-list{padding:8px 10px 10px}
-.item-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#f9f9f7;margin-bottom:4px;transition:background .1s}
-.item-row.checked{background:#f0f0ee;opacity:.7}
-.item-row input[type=checkbox]{width:16px;height:16px;accent-color:#1d9e75;cursor:pointer;flex-shrink:0}
-.item-row .i-name{font-size:13px;color:#1a1a18;flex:1}
-.item-row.checked .i-name{text-decoration:line-through;color:#9b9b97}
-.item-row .i-qty{font-size:11px;color:#6b6b67;background:#fff;border:1px solid #ddddd8;border-radius:4px;padding:1px 6px;white-space:nowrap}
-.item-row .del-btn{cursor:pointer;font-size:11px;color:#c8c8c3;padding:2px 4px;border-radius:4px;transition:color .15s}
-.item-row .del-btn:hover{color:#e24b4a}
-.add-item-row{display:flex;gap:8px;margin-top:6px}
-.add-item-input{flex:1;height:34px;padding:0 10px;border:1px solid #c8c8c3;border-radius:8px;font-size:13px;background:#fff;color:#1a1a18;font-family:inherit;outline:none}
-.add-item-input:focus{border-color:#1d9e75}
-.add-item-btn{height:34px;padding:0 14px;background:#1d9e75;border:none;color:#fff;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600}
-.add-item-btn:hover{background:#0f6e56}
-.summary-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
-.s-card{background:#fff;border:1px solid #ddddd8;border-radius:8px;padding:12px;text-align:center}
-.s-card .s-val{font-size:22px;font-weight:700;color:#1a1a18}
-.s-card .s-lbl{font-size:11px;color:#6b6b67;margin-top:2px}
-.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
-.filter-btn{height:28px;padding:0 12px;font-size:12px;border:1px solid #c8c8c3;border-radius:14px;background:#fff;color:#6b6b67;cursor:pointer;font-family:inherit;transition:all .15s}
-.filter-btn:hover{border-color:#888}
-.filter-btn.active{background:#1d9e75;border-color:#1d9e75;color:#fff;font-weight:600}
-.hidden{display:none}
-.climate-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.clim-btn{height:32px;padding:0 14px;font-size:13px;border:1px solid #c8c8c3;border-radius:16px;background:#f4f3ef;color:#6b6b67;cursor:pointer;transition:all .15s;font-family:inherit}
-.clim-btn.sel{background:#e6f1fb;border-color:#185fa5;color:#0c447c;font-weight:600}
-@media(max-width:500px){
-  .trip-grid{grid-template-columns:1fr}
-  .luggage-grid{grid-template-columns:1fr 1fr}
-  .toggle-grid{grid-template-columns:1fr}
-  .steps .step-dot{font-size:10px;padding:8px 2px}
-}
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #1E2D52;
+    --navy-deep:  #141d36;
+    --navy-mid:   #2B3A6B;
+    --navy-light: #EBEEf7;
+    --gold:       #B8960C;
+    --gold-light: #FDF6DC;
+    --white:      #FFFFFF;
+    --bg:         #F5F6FA;
+    --card:       #FFFFFF;
+    --text:       #0F172A;
+    --text-muted: #475569;
+    --text-hint:  #94A3B8;
+    --border:     rgba(30,45,82,0.08);
+    --shadow-sm:  0 2px 12px rgba(30,45,82,0.07);
+    --shadow-md:  0 6px 28px rgba(30,45,82,0.12);
+    --radius:     20px;
+    --radius-sm:  14px;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 90px;
+  }
+
+  /* INSTALL BUTTON */
+  #install-btn {
+    display: none;
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(30,45,82,0.35);
+    z-index: 100;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  #install-btn.visible { display: block; animation: slideup 0.3s ease; }
+  @keyframes slideup { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 50%, var(--navy-mid) 100%);
+    padding: 1.5rem 1.25rem 2.25rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-radius: 0 0 32px 32px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+  .header-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  /* VIEWS */
+  .view { display: none; padding: 0 1.1rem; flex: 1; }
+  .view.active { display: block; }
+
+  /* DAILY LABEL */
+  .daily-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .daily-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  /* TIP CARD */
+  .tip-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    border-top: 3px solid var(--navy);
+  }
+  .tip-card::before {
+    content: '“';
+    position: absolute;
+    top: 6px; right: 14px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 90px;
+    color: var(--navy-light);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .tip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+  }
+  .cat-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .cat-szemlelet { background: var(--navy-light); color: var(--navy); }
+  .cat-anatomia  { background: var(--navy-light); color: var(--navy-mid); }
+  .cat-lelki     { background: var(--navy-light); color: var(--navy); }
+  .cat-vendeg    { background: var(--gold-light); color: var(--gold); }
+
+  .tip-source { font-size: 11px; color: var(--text-hint); font-style: italic; }
+
+  .tip-text {
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+  .tip-number { font-size: 11px; color: var(--text-hint); text-align: right; letter-spacing: 0.05em; }
+
+  /* DOTS */
+  .dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 1.1rem; }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(30,45,82,0.2);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .dot.active { background: var(--navy); width: 22px; border-radius: 3px; }
+
+  /* BUTTONS */
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.75rem; }
+  .btn {
+    background: var(--navy-light);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.btn-saved { background: var(--navy); color: var(--white); box-shadow: 0 4px 16px rgba(30,45,82,0.28); }
+
+  /* CATEGORIES */
+  .section-label {
+    font-size: 10px; font-weight: 700;
+    color: var(--text-hint);
+    margin-bottom: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .cat-chip {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+  .cat-chip.active { border-color: var(--navy); color: var(--navy); background: var(--navy-light); font-weight: 600; }
+  .cat-chip[data-cat="vendeg"].active { border-color: var(--gold); color: var(--gold); background: var(--gold-light); }
+
+  /* SAVED */
+  .saved-empty { text-align: center; padding: 3rem 1rem; color: var(--text-hint); font-size: 15px; line-height: 1.7; }
+  .saved-item {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--navy);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .saved-item-meta { font-size: 11px; color: var(--text-hint); margin-top: 8px; font-style: italic; }
+
+  /* ABOUT */
+  .about-card { background: var(--card); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1rem; box-shadow: var(--shadow-md); }
+  .about-title { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 0.6rem; }
+  .about-text { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
+  .about-author { font-size: 12px; color: var(--text-hint); margin-top: 0.85rem; font-style: italic; }
+  .about-divider { height: 1px; background: var(--border); margin: 1rem 0; }
+  .step-label { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 430px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 24px rgba(30,45,82,0.07);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 4px; padding: 4px 0;
+    cursor: pointer; color: var(--text-hint);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.03em;
+    transition: color 0.15s; -webkit-tap-highlight-color: transparent;
+    border: none; background: none; font-family: inherit;
+  }
+  .nav-item.active { color: var(--navy); }
+  .nav-icon { font-size: 24px; }
 </style>
 </head>
 <body>
-<div class="app">
-<div class="header">
-  <h1>✈️ Trip Packing Planner</h1>
-  <p>Smart checklist tailored to your trip</p>
-</div>
+<div id="app">
+  <div class="header">
+    <div>
+      <div class="header-brand">Masszőr Mentor</div>
+      <div class="header-date" id="header-date"></div>
+    </div>
+    <img src="data:image/png;base64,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" alt="Masszőr Mentor logó" style="width:56px;height:56px;border-radius:12px;object-fit:cover;box-shadow:0 2px 8px rgba(30,45,78,0.15);">
+  </div>
 
-<div class="steps">
-  <div class="step-dot active" data-s="1">1. Trip details</div>
-  <div class="step-dot" data-s="2">2. Trip type</div>
-  <div class="step-dot" data-s="3">3. Extras</div>
-  <div class="step-dot" data-s="4">4. Packing list</div>
-</div>
+  <!-- HOME -->
+  <div class="view active" id="view-home">
+    <div class="daily-label">
+      <div class="daily-dot"></div>
+      Mai tipp
+    </div>
 
-<div id="s1" class="card">
-  <div class="section-title">Tell me about your trip</div>
-  <div class="field">
-    <label>How many days are you traveling?</label>
-    <div class="field-row">
-      <div class="num-ctrl">
-        <button class="num-btn" onclick="adjust('days',-1)">−</button>
-        <input class="num-val" id="days-val" type="text" value="5" readonly>
-        <button class="num-btn" onclick="adjust('days',1)">+</button>
+    <div class="tip-card" id="tip-card">
+      <div class="tip-top">
+        <span class="cat-badge" id="tip-badge">Szemlélet</span>
+        <span class="tip-source" id="tip-source">Kata</span>
       </div>
-      <span class="val-label" id="days-label">5 nights</span>
+      <p class="tip-text" id="tip-text">Töltés...</p>
+      <div class="tip-number" id="tip-number"></div>
     </div>
-  </div>
-  <div class="field">
-    <label>How many people are traveling?</label>
-    <div class="field-row">
-      <div class="num-ctrl">
-        <button class="num-btn" onclick="adjust('people',-1)">−</button>
-        <input class="num-val" id="people-val" type="text" value="2" readonly>
-        <button class="num-btn" onclick="adjust('people',1)">+</button>
-      </div>
-      <span class="val-label" id="people-label">adults</span>
-    </div>
-  </div>
-  <div class="field">
-    <label>Children traveling with you?</label>
-    <div class="field-row">
-      <div class="num-ctrl">
-        <button class="num-btn" onclick="adjust('children',-1)">−</button>
-        <input class="num-val" id="children-val" type="text" value="0" readonly>
-        <button class="num-btn" onclick="adjust('children',1)">+</button>
-      </div>
-      <span class="val-label">children (under 12)</span>
-    </div>
-  </div>
-  <div class="field">
-    <label>What luggage are you taking?</label>
-    <div class="luggage-grid">
-      <div class="lug-card selected" data-lug="carry-on" onclick="selectLug(this)">
-        <div class="lug-icon">🎒</div><div class="lug-name">Carry-on only</div>
-      </div>
-      <div class="lug-card" data-lug="one-checked" onclick="selectLug(this)">
-        <div class="lug-icon">🧳</div><div class="lug-name">1 checked bag</div>
-      </div>
-      <div class="lug-card" data-lug="multi-checked" onclick="selectLug(this)">
-        <div class="lug-icon">🏷️</div><div class="lug-name">2+ checked bags</div>
-      </div>
-    </div>
-  </div>
-  <div class="btn-row" style="justify-content:flex-end">
-    <button class="btn btn-primary" onclick="goStep(2)">Continue →</button>
-  </div>
-</div>
 
-<div id="s2" class="card hidden">
-  <div class="section-title">What kind of trip is it?</div>
-  <div class="trip-grid">
-    <div class="trip-card" data-trip="sightseeing" onclick="selectTrip(this)"><div class="t-icon">🏛️</div><div class="t-name">Sightseeing & Culture</div><div class="t-desc">Cities, museums, walking tours</div></div>
-    <div class="trip-card" data-trip="beach" onclick="selectTrip(this)"><div class="t-icon">🏖️</div><div class="t-name">Beach & Relaxation</div><div class="t-desc">Sun, sea, swimming, resort</div></div>
-    <div class="trip-card" data-trip="bike" onclick="selectTrip(this)"><div class="t-icon">🚴</div><div class="t-name">Bike Tour</div><div class="t-desc">Road cycling or mountain bike</div></div>
-    <div class="trip-card" data-trip="mountain" onclick="selectTrip(this)"><div class="t-icon">⛰️</div><div class="t-name">Mountaineering & Hiking</div><div class="t-desc">Trails, altitude, wilderness</div></div>
-    <div class="trip-card" data-trip="business" onclick="selectTrip(this)"><div class="t-icon">💼</div><div class="t-name">Business Travel</div><div class="t-desc">Meetings, conferences, work</div></div>
-    <div class="trip-card" data-trip="roadtrip" onclick="selectTrip(this)"><div class="t-icon">🚗</div><div class="t-name">Road Trip</div><div class="t-desc">Driving, camping, exploring</div></div>
-  </div>
-  <div class="btn-row">
-    <button class="btn btn-secondary" onclick="goStep(1)">← Back</button>
-    <button class="btn btn-primary" id="btn-s2" onclick="goStep(3)" disabled>Continue →</button>
-  </div>
-</div>
+    <div class="dots" id="dots"></div>
 
-<div id="s3" class="card hidden">
-  <div class="section-title">A few more details</div>
-  <div class="field">
-    <label>Expected climate</label>
-    <div class="climate-row">
-      <button class="clim-btn sel" data-c="warm" onclick="selectClimate(this)">Warm / Mediterranean</button>
-      <button class="clim-btn" data-c="hot" onclick="selectClimate(this)">Hot / Tropical</button>
-      <button class="clim-btn" data-c="mild" onclick="selectClimate(this)">Mild / Temperate</button>
-      <button class="clim-btn" data-c="cold" onclick="selectClimate(this)">Cold / Winter</button>
-      <button class="clim-btn" data-c="variable" onclick="selectClimate(this)">Variable / Mixed</button>
+    <div class="btn-row">
+      <button class="btn" id="btn-save" onclick="toggleSave()">
+        <span class="btn-icon">🔖</span> Mentés
+      </button>
+      <button class="btn" onclick="nextTip()">
+        <span class="btn-icon">↻</span> Következő
+      </button>
+    </div>
+
+    <div class="section-label">Témák</div>
+    <div class="cat-grid">
+      <div class="cat-chip active" data-cat="mind" onclick="filterCat(this)">
+        <span class="cat-chip-icon">✦</span> Összes
+      </div>
+      <div class="cat-chip" data-cat="szemlelet" onclick="filterCat(this)">
+        <span class="cat-chip-icon">💡</span> Szemlélet
+      </div>
+      <div class="cat-chip" data-cat="anatomia" onclick="filterCat(this)">
+        <span class="cat-chip-icon">🫀</span> Anatómia
+      </div>
+      <div class="cat-chip" data-cat="lelki" onclick="filterCat(this)">
+        <span class="cat-chip-icon">🌱</span> Lelki egészség
+      </div>
+      <div class="cat-chip" data-cat="vendeg" onclick="filterCat(this)">
+        <span class="cat-chip-icon">🤝</span> Vendég
+      </div>
     </div>
   </div>
-  <div class="field">
-    <label>Optional extras — select all that apply</label>
-    <div class="toggle-grid">
-      <div class="toggle-item" data-key="formal" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-formal"></div><span class="t-label">Formal dinner / dress code</span></div>
-      <div class="toggle-item" data-key="hiking" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-hiking"></div><span class="t-label">Day hikes included</span></div>
-      <div class="toggle-item" data-key="camping" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-camping"></div><span class="t-label">Camping overnight</span></div>
-      <div class="toggle-item" data-key="water" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-water"></div><span class="t-label">Water sports / snorkeling</span></div>
-      <div class="toggle-item" data-key="gym" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-gym"></div><span class="t-label">Working out / gym</span></div>
-      <div class="toggle-item" data-key="photography" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-photography"></div><span class="t-label">Photography / camera gear</span></div>
-      <div class="toggle-item" data-key="work" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-work"></div><span class="t-label">Remote work / laptop</span></div>
-      <div class="toggle-item" data-key="medical" onclick="toggleExtra(this)"><div class="toggle-check" id="chk-medical"></div><span class="t-label">Special medical needs</span></div>
+
+  <!-- SAVED -->
+  <div class="view" id="view-saved">
+    <div class="section-label">Mentett tippek</div>
+    <div id="saved-list">
+      <div class="saved-empty">Még nincs mentett tipped.<br>Nyomd meg a 🔖 gombot egy tippnél.</div>
     </div>
   </div>
-  <div class="btn-row">
-    <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
-    <button class="btn btn-primary" onclick="buildList()">Build my list →</button>
-  </div>
-</div>
 
-<div id="s4" class="hidden">
-  <div class="summary-bar" id="summary-bar"></div>
-  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-  <div class="filter-row" id="filter-row"></div>
-  <div id="checklist-body"></div>
-  <div class="btn-row" style="margin-top:1.5rem">
-    <button class="btn btn-secondary" onclick="goStep(3)">← Edit trip</button>
-    <button class="btn btn-primary" onclick="resetAll()">Start over ↺</button>
+  <!-- ABOUT -->
+  <div class="view" id="view-about">
+    <div class="about-card">
+      <div class="about-title">Mi a FlowSense?</div>
+      <div class="about-text">
+        A FlowSense egy szemlélet, nem technika. Figyeld a változást, kövesd a testet – és a test megmutatja az utat.
+      </div>
+      <div class="about-author">— Kata, gyógymasszőr, 30 év tapasztalat</div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-title">A négy lépés</div>
+      <div class="about-divider"></div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">1. Vedd észre</div>
+          <div class="about-text">Mi van most? Érzékeld a test aktuális állapotát ítélet nélkül.</div>
+        </div>
+        <div class="about-divider"></div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">2. Kövesd</div>
+          <div class="about-text">Menj a változással. Ne a terveddel, hanem azzal ami éppen történik.</div>
+        </div>
+        <div class="about-divider"></div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">3. A változás megtörténik</div>
+          <div class="about-text">Nem te csinálod – a test csinálja. Te csak lehetővé teszed.</div>
+        </div>
+        <div class="about-divider"></div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">4. Figyeld a változást</div>
+          <div class="about-text">Mit látsz most? A visszajelzés vezeti a következő lépést.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-title">A tippekről</div>
+      <div class="about-text">
+        A tippek egy részét Kata írja 30 év klinikai tapasztalatából. Más tippek szakirodalomból, evidence-based forrásokból születnek. Minden tartalom masszőröknek szól, masszőrtől.
+      </div>
+    </div>
   </div>
-</div>
+
+  <button id="install-btn" onclick="installApp()">📲 Telepítés a telefonra</button>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="showView('home')">
+      <span class="nav-icon">⌂</span>
+      Ma
+    </button>
+    <button class="nav-item" id="nav-saved" onclick="showView('saved')">
+      <span class="nav-icon">🔖</span>
+      Mentett
+    </button>
+    <button class="nav-item" id="nav-about" onclick="showView('about')">
+      <span class="nav-icon">◎</span>
+      Rólunk
+    </button>
+  </nav>
 </div>
 
 <script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').catch(e=>console.log('SW error',e));
+const TIPS = [
+  { text: "A masszázshoz kell sok türelem is. Nem egy pillanat alatt keletkeztek a problémás területek. Nem lehet egy kezeléssel mindent megoldani.", cat: "szemlelet", source: "Kata" },
+  { text: "Ha a kliens visszatartja a légzését, valószínűleg így próbál ellenállni a fájdalomnak. A légzés az első visszajelzés, figyeld mindig.", cat: "szemlelet", source: "Kata" },
+  { text: "Minden kezelés más, mert a test soha nem ugyanaz. Neked nem lehet ugyanaz. A masszőr mindig kiolvas valamit, amiről még a vendég sem feltétlenül tud.", cat: "szemlelet", source: "Kata" },
+  { text: "Néha nehéz napod van neked is. Nem baj, engedd hogy ma az ösztöneid vezessenek. Ez pont elég lesz.", cat: "szemlelet", source: "Kata" },
+  { text: "A masszázs nem attól hatékony, hogy bonyolult fogásokat alkalmazol.", cat: "szemlelet", source: "Kata" },
+  { text: "Ne feledd, egy olyan módszert alkalmazol, aminek alapvetően nincs semmilyen mellékhatása. Ez nagy dolog!", cat: "szemlelet", source: "Kata" },
+  { text: "Ha megtaláltál egy problémát, azt fokozatosan próbáld megoldani.", cat: "szemlelet", source: "Kata" },
+  { text: "Tanuld meg felismerni, milyen fogást igényel leginkább a kezelt terület. Felejtsd el a sablonokat.", cat: "szemlelet", source: "Kata" },
+  { text: "Lassabban dolgozz. Ez is technika.", cat: "szemlelet", source: "Kata" },
+  { text: "A legjobb masszőrök nem azok, akik a legtöbbet dolgoznak. A legfigyelmesebbek válnak a legjobbakká.", cat: "szemlelet", source: "Kata" },
+  { text: "Hagyj el minden fogást amit nem érzel hatékonynak. De engedd, hogy átvegyék a helyüket új, hasznos technikák.", cat: "szemlelet", source: "Kata" },
+  { text: "\\", cat: "szemlelet", source: "Kata" },
+  { text: " – nem igaz. A túl erős inger védekezést vált ki, nem lazulást.", cat: "szemlelet", source: "Kata" },
+  { text: "A kezelés nem attól hatékony hogy sokáig tart. Attól hatékony hogy a megfelelő helyen, a megfelelő időben, a megfelelő intenzitással dolgozol.", cat: "szemlelet", source: "Kata" },
+  { text: "Egy kezelés nem old meg mindent. De minden kezelés tesz valamit – ha jól csinálod.", cat: "szemlelet", source: "Kata" },
+  { text: "A rutinból dolgozó masszőr előbb-utóbb elveszíti a vendéget. Nem azért mert rossz – hanem mert a test változik, és ő nem követi.", cat: "szemlelet", source: "Kata" },
+  { text: "A masszőr nem orvos, nem pszichológus, nem dietetikus. Tudd hol a határod – és tartsd be.", cat: "szemlelet", source: "Kata" },
+  { text: "A legjobb dolog amit tehetsz, ha továbbirányítod a vendéget. Nem minden probléma a te kompetenciád.", cat: "szemlelet", source: "Kata" },
+  { text: "Aki hozzád fordul bizalmat ad neked. Ezt meg kell becsülni, alázattal.", cat: "szemlelet", source: "Kata" },
+  { text: "Aki hozzád fordul az a kezedbe teszi az egészségét. Ezt soha ne téveszd szem elől.", cat: "szemlelet", source: "Kata" },
+  { text: "A masszőr munkája nem látványos. Nincs taps, nincs közönség. Csak egy ember, aki jobban érzi magát mikor hazafelé megy.", cat: "szemlelet", source: "Kata" },
+  { text: "Nem minden nap látod az eredményt. De az eredmény ott van – csak a vendég viszi magával.", cat: "szemlelet", source: "Kata" },
+  { text: "A technikát tanulni kell. A figyelmet gyakorolni.", cat: "szemlelet", source: "Kata" },
+  { text: "Ne a problémát keresd. A mintázatot keresd.", cat: "szemlelet", source: "Kata" },
+  { text: "Néha a legjobb fogás az, amit nem végzel el.", cat: "szemlelet", source: "Kata" },
+  { text: "A jó kezelés nem erőből születik, hanem megértésből.", cat: "szemlelet", source: "Kata" },
+  { text: "A türelem nem lassúság. Szakmai eszköz.", cat: "szemlelet", source: "Kata" },
+  { text: "Minden kezelés egy új beszélgetés. Csak nem szavakkal.", cat: "szemlelet", source: "Kata" },
+  { text: "Az érintésednek legyen szándéka. Ne csak iránya.", cat: "szemlelet", source: "Kata" },
+  { text: "Ne arra törekedj, hogy jó masszőr legyél. Arra, hogy minden vendégednek te legyél a megfelelő masszőr.", cat: "szemlelet", source: "Kata" },
+  { text: "A kezed csak azt tudja átadni, ami benned is jelen van.", cat: "szemlelet", source: "Kata" },
+  { text: "A figyelem a legolcsóbb eszköz. Mégis ebből van a legkevesebb.", cat: "szemlelet", source: "Kata" },
+  { text: "A rutin kényelmes. A fejlődés ritkán az.", cat: "szemlelet", source: "Kata" },
+  { text: "Minden vendég más. Ez nem nehézség. Ez a szakma szépsége.", cat: "szemlelet", source: "Kata" },
+  { text: "A fascia nem egy réteg – egy folyamatos hálózat. Amit az egyik ponton csinálsz, messze máshol is érezhető.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A trapézizom feszülése ritkán a trapézizom problémája. Keress szélesebb összefüggéseket.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A légzőizmok – különösen a rekeszizom – szorosan kapcsolódnak a derékfájdalomhoz. A légzés mindig benne van a képben.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A nyaki izmok egy részének eredése a koponya alapján van. A fejfájás és a nyakizom kapcsolata nem véletlen.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A bőr is szövet. Az érintés első rétege – ne menj át rajta azonnal mélyebbre. Figyelj rá.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A levator scapulae az egyik legmakacsabb izom. Krónikus feszülésekor a nyak és a fej egész területére kisugárzó fájdalmat okozhat.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A psoas a test legmélyebb izmai közé tartozik. Összeköti a törzset az alsó végtaggal. Ha rövidül, medenceelőrebillenést okoz.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Feszes hamstring esetén a gastrocnemius és a soleus kompenzálnak. Amit lent érzel, sokszor fentebb kezdődik.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A trapézius és a levator scapulae krónikus feszülése idővel a mellkas előre tolódásához vezet. A vállak kezelése nélkül a mellizmok sem lazulnak.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A trigger pont nem egyenlő a fájdalom helyével. A fájdalom ott jelentkezik ahol kisugárzik – a forrás máshol van.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Az izmok myofasciális láncokban működnek. Nem izoláltan. Ami az egyik izomban történik, a lánc másik végén is érezhető.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A fasciának négy rétege van: bőr alatti, felszínes, mély epimysiális és zsigeri. Mindegyik más struktúrájú és más funkcióval bír.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A laza kötőszövet hialuronsavban gazdag és vízszerető. Ennek megváltozása összefügg a derékfájdalommal.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A sciatic ideg háromdimenziós fasciális valóságban él – nem egy egyszerű húr, hanem komplex struktúra.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A térd nem elszigetelt ízület. A kinetikus lánc átviteli pontja – ami fölötte és alatta van, mind befolyásolja.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A pectoralis minor feszülése a nyak és a váll terhelését növeli. Nem csak mellkasi probléma.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Az anatómiai terminológia folyamatosan változik. Amit 10 éve tanítottak, ma pontosabb leírással rendelkezik.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Két test anatómiailag soha nem azonos. A tankönyv általánosít – a kezed konkrét emberrel dolgozik.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A levator scapulae eredése a C1-C4 nyakcsigolyák haránt nyúlványain van, tapadása a lapocka felső belső szögleténél. Ez magyarázza miért fáj egyszerre a nyak és a lapocka.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A psoas elérése előzetes anatómiai és értékelési tudást igényel. Nem minden esetben célszerű közvetlenül dolgozni rajta.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Az izomtónus kezelés közben folyamatosan változik. Ami egy perccel ezelőtt feszes volt, most más állagú lehet.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A kompenzációs minták felismerése fontosabb mint az elsődleges panasz lokalizálása.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A rekeszizom nem csak légzőizom. Stabilitásban, tartásban és a hasi szervek támasztásában is részt vesz.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A sternocleidomastoideus feszülése fejtámasztáskor alakul ki – képernyőnézés, telefon, olvasás. Ez az egyik legtöbbet terhelt izom ma.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A rhomboidok gyengülése és a levator scapulae feszülése együtt lapocka-instabilitást okoz. A két területet együtt kell kezelni.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A könyök oldalán jelentkező fájdalom sokszor nem a könyöknél kezdődik. A csukló, az alkar és a váll kompenzációja is okozhatja.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A zsírszövet aktív anyagcsere-szövet – nem passzív tömeg. Gyulladásos folyamatokban is részt vesz.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Az idegek különösen érzékenyek a kompresszióra ahol szűk csatornákon, izmokon vagy struktúrák között haladnak át.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A fascia mechanoreceptorokat tartalmaz. Az érintés nemcsak a szövetre hat – az idegrendszerbe is jelzést küld.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Az anatómia nem statikus tudomány. Minden boncolás új variációkat mutat. A test nem illeszkedik mindig a tankönyvhöz.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Amit a kezed érez, azt az agyadnak kell értelmeznie.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A fájdalom intenzitása nem mutatja a probléma súlyosságát.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "Egy izom állapotát a szomszédai is alakítják.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A tested nem izmok gyűjteménye. Egyetlen összefüggő rendszer.", cat: "anatomia", source: "Szakirodalom" },
+  { text: "A masszőr munkája fizikailag megterhelő. Vigyázz magadra legalább annyira, mint a vendégeidre.", cat: "lelki", source: "Kata" },
+  { text: "Ha kimerült vagy, a kezed is azt közvetíti. A vendéged megérzi. A saját feltöltődésed a munkád része.", cat: "lelki", source: "Kata" },
+  { text: "Nem minden fájdalmat tudsz megoldani. Megtanulni elengedni – ez is szakmai készség.", cat: "lelki", source: "Kata" },
+  { text: "A vendég bizalma nem magától jön. Felépíteni évekbe telik, elveszíteni percekbe. Bánj vele tisztelettel.", cat: "lelki", source: "Kata" },
+  { text: "A burnout a segítő szakmák egyik legnagyobb kockázata. Nem gyengeség – figyelmeztető jel. Hallgass rá.", cat: "lelki", source: "Kata" },
+  { text: "Nem kell minden vendéget magaddal hazavinned fejben.", cat: "lelki", source: "Kata" },
+  { text: "A pihenés nem jutalom. A szakmád része.", cat: "lelki", source: "Kata" },
+  { text: "A legjobb döntések közül sokat kipihenten hozol meg.", cat: "lelki", source: "Kata" },
+  { text: "A határaid nem akadályok. Védőkorlátok.", cat: "lelki", source: "Kata" },
+  { text: "A segítés nem önfeláldozás.", cat: "lelki", source: "Kata" },
+  { text: "Ha már csak túlélni akarod a napot, változtatni kell valamin.", cat: "lelki", source: "Kata" },
+  { text: "A rutin fáraszt. A kíváncsiság frissen tart.", cat: "lelki", source: "Kata" },
+  { text: "Nem baj, ha néha nemet mondasz. Baj akkor van, ha soha.", cat: "lelki", source: "Kata" },
+  { text: "Nem a kezed kopik el először ebben a szakmában. Hanem a figyelmed – és akkor kiégsz.", cat: "lelki", source: "Kata" },
+  { text: "Engedd megérkezni a vendéget. Ültesd le, adj időt feloldódni.", cat: "vendeg", source: "Kata" },
+  { text: "Kérdezz, de ne kérdőívezz. Egy jó kérdés többet ér tíz rubrikánál.", cat: "vendeg", source: "Kata" },
+  { text: "Figyelj arra is amit nem mond el. A testbeszéd sokszor előbb elárulja a fájdalmat mint a szavak.", cat: "vendeg", source: "Kata" },
+  { text: "Ne siess az asztalhoz. Ami az első percekben történik, meghatározza az egész kezelést.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég nem tudja hol fáj igazán – csak azt érzi hogy fáj. A te dolgod kideríteni.", cat: "vendeg", source: "Kata" },
+  { text: "Ha a vendég sokat magyaráz, valójában fél. Adj neki időt, ne vágj a szavába.", cat: "vendeg", source: "Kata" },
+  { text: "Az első találkozás nem csak adatgyűjtés – bizalomépítés.", cat: "vendeg", source: "Kata" },
+  { text: "Mondd el mit fogsz csinálni, mielőtt csinálod. A váratlan érintés feszültséget okoz.", cat: "vendeg", source: "Kata" },
+  { text: "Kérdezd meg van-e allergiája – olaj, krém, illat. Amit te megszoksz, a vendégnek új lehet.", cat: "vendeg", source: "Kata" },
+  { text: "Ha gyógyszert szed, tudni kell. Vérhígító, fájdalomcsillapító, vérnyomásgyógyszer – mind befolyásolja a kezelést.", cat: "vendeg", source: "Kata" },
+  { text: "Terhesség esetén az első trimeszter mindig konzultációval kezdődik, nem kezeléssel.", cat: "vendeg", source: "Kata" },
+  { text: "Ha nemrég volt műtéte vagy sérülése, az nem automatikus ellenjavallat – de tudni kell róla.", cat: "vendeg", source: "Kata" },
+  { text: "A kezelés alatt bármikor szólhat ha valami kellemetlen. Ez nem panasz – ez együttműködés.", cat: "vendeg", source: "Kata" },
+  { text: "Utána igyon sokat. Nem azért mert \\", cat: "vendeg", source: "Kata" },
+  { text: " – hanem mert a szövetek munkát végeztek.", cat: "vendeg", source: "Kata" },
+  { text: "Másnap érzékenyebb lehet. Ez normális, nem baj. Ha három nap után is tart, szóljon.", cat: "vendeg", source: "Kata" },
+  { text: "Aznap ne edzzen intenzíven – a test most integrál, ne terheld újra.", cat: "vendeg", source: "Kata" },
+  { text: "Pihenjen legalább 30 percet a kezelés után, mielőtt rohan tovább.", cat: "vendeg", source: "Kata" },
+  { text: "Gondoskodj apróságokról is. Legyen kéznél zsebkendő.", cat: "vendeg", source: "Kata" },
+  { text: "Mindenkiről töröld le a vivőanyagot a kezelés végén. Az olajat különösen gondosan – te sem akarnád hogy a ruhádba szívódjon.", cat: "vendeg", source: "Kata" },
+  { text: "Kínálj vizet a kezelés után. Egy pohár víz több mint gesztus – figyelem.", cat: "vendeg", source: "Kata" },
+  { text: "Legyen kéznél takaró. Aki lazul, könnyen fázik meg – még nyáron is.", cat: "vendeg", source: "Kata" },
+  { text: "A szoba hőmérséklete neked megfelelő, de a vendégnek hideg lehet. Kérdezz rá.", cat: "vendeg", source: "Kata" },
+  { text: "Ha a vendég elalszik, az nem probléma – ez a legnagyobb dicséret.", cat: "vendeg", source: "Kata" },
+  { text: "Halkan zárd be az ajtót. A kezelés vége után még percekig tart az ellazult állapot – ne törd meg hirtelen.", cat: "vendeg", source: "Kata" },
+  { text: "Segíts felkelni ha kell. Aki mélyen ellazult, szédülhet hirtelen felálláskor.", cat: "vendeg", source: "Kata" },
+  { text: "Ne nyomj rögtön a kezébe számlát. Adj egy percet visszatérni a hétköznapokba.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég cipőjének legyen hely. Egy rendezett fogadótér bizalmat épít még mielőtt hozzáérsz.", cat: "vendeg", source: "Kata" },
+  { text: "Ha visszatérő vendég, jegyezd meg ami fontos. Hogy hívják a kutyáját, vagy hogy épp vizsgaidőszak van. Az emberek érzik ha emlékszel rájuk.", cat: "vendeg", source: "Kata" },
+  { text: "Ha a vendég csendben van kezelés közben, ne töltsd ki te a csendet. A csend is része a kezelésnek.", cat: "vendeg", source: "Kata" },
+  { text: "Az utolsó benyomás ugyanolyan fontos mint az első. Ahogy búcsúzol, azt viszik magukkal.", cat: "vendeg", source: "Kata" },
+  { text: "Soha ne minősítsd a vendég fájdalmát, problémáit.", cat: "vendeg", source: "Kata" },
+  { text: "Az együttérzés nem gyengeség, legyen meg benned is.", cat: "vendeg", source: "Kata" },
+  { text: "Tartsd be a megbeszélt kezelési időt. Nem leszel jobb ha mindig tovább masszírozol.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég kíváncsi rád is, de nem a problémáidra.", cat: "vendeg", source: "Kata" },
+  { text: "Nem kell egyszerre három terapeutának lenned. Te a masszőr vagy, maradj a határaidon belül.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég azért jön vissza mert jobban érzi magát, nem azért mert meggyógyult.", cat: "vendeg", source: "Kata" },
+  { text: "Törődj magaddal is. Ami rajtad látszik, az is üzenet a vendégnek.", cat: "vendeg", source: "Kata" },
+  { text: "Amit a vendégtől elvársz, magadtól is várd el.", cat: "vendeg", source: "Kata" },
+  { text: "Nem minden nap leszel 100%-os. Ez nem hiba, ember vagy te is.", cat: "vendeg", source: "Kata" },
+  { text: "Soha ne legyen hideg a kezed. A vendégnek ez mindig kellemetlen.", cat: "vendeg", source: "Kata" },
+  { text: "Az első érintéssel kezdődik a tényleges állapotfelmérés.", cat: "vendeg", source: "Kata" },
+  { text: "A bizalom már az első mondatnál épülni kezd.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég mindig összehasonlít. Akkor is, ha nem mondja.", cat: "vendeg", source: "Kata" },
+  { text: "Néha a legjobb kérdés az, amelyik után csendben maradsz.", cat: "vendeg", source: "Kata" },
+  { text: "Ne ígérj többet, mint amit be tudsz tartani.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég hamarabb megérzi az őszinteséget, mint a szakértelmet.", cat: "vendeg", source: "Kata" },
+  { text: "Ha bizonytalan vagy, mondd ki. Ettől hitelesebb leszel.", cat: "vendeg", source: "Kata" },
+  { text: "A kezelés alatt a vendégnek nem bizonyítani kell. Ellazulni.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég sokszor nem tanácsot akar. Hanem azt, hogy végre valaki figyeljen rá.", cat: "vendeg", source: "Kata" },
+  { text: "A jó kommunikáció már fél kezelés.", cat: "vendeg", source: "Kata" },
+  { text: "A vendég nem azért tér vissza, mert emlékszik minden fogásodra. Hanem mert emlékszik, milyen ember voltál vele.", cat: "vendeg", source: "Kata" },
+];
+
+const CAT_LABELS = { szemlelet: "Szemlélet", anatomia: "Anatómia", lelki: "Lelki egészség", vendeg: "Vendég" };
+const CAT_CLASS = { szemlelet: "cat-szemlelet", anatomia: "cat-anatomia", lelki: "cat-lelki", vendeg: "cat-vendeg" };
+
+let currentFilter = "mind";
+let filteredTips = [...TIPS];
+let currentIdx = 0;
+let saved = JSON.parse(localStorage.getItem("fs_saved") || "[]");
+
+function getFiltered() {
+  return currentFilter === "mind" ? TIPS : TIPS.filter(t => t.cat === currentFilter);
+}
+
+function renderTip() {
+  filteredTips = getFiltered();
+  if (!filteredTips.length) return;
+  const idx = currentIdx % filteredTips.length;
+  const t = filteredTips[idx];
+  document.getElementById("tip-text").textContent = t.text;
+  document.getElementById("tip-source").textContent = t.source;
+  const badge = document.getElementById("tip-badge");
+  badge.textContent = CAT_LABELS[t.cat];
+  badge.className = "cat-badge " + CAT_CLASS[t.cat];
+  document.getElementById("tip-number").textContent = (idx + 1) + " / " + filteredTips.length;
+  renderDots();
+  updateSaveBtn();
+}
+
+function renderDots() {
+  const container = document.getElementById("dots");
+  const count = Math.min(filteredTips.length, 10);
+  const idx = currentIdx % filteredTips.length;
+  container.innerHTML = Array.from({length: count}, (_, i) =>
+    `<div class="dot${i === idx ? " active" : ""}" onclick="jumpTo(${i})"></div>`
+  ).join("");
+}
+
+function jumpTo(i) { currentIdx = i; renderTip(); }
+
+function nextTip() {
+  filteredTips = getFiltered();
+  currentIdx = (currentIdx + 1) % filteredTips.length;
+  renderTip();
+}
+
+function toggleSave() {
+  filteredTips = getFiltered();
+  const t = filteredTips[currentIdx % filteredTips.length];
+  const key = t.text.substring(0, 40);
+  const idx = saved.findIndex(s => s.key === key);
+  if (idx === -1) {
+    saved.push({ key, text: t.text, cat: t.cat, source: t.source });
+  } else {
+    saved.splice(idx, 1);
+  }
+  localStorage.setItem("fs_saved", JSON.stringify(saved));
+  updateSaveBtn();
+  renderSavedList();
+}
+
+function updateSaveBtn() {
+  filteredTips = getFiltered();
+  const t = filteredTips[currentIdx % filteredTips.length];
+  const key = t.text.substring(0, 40);
+  const isSaved = saved.some(s => s.key === key);
+  const btn = document.getElementById("btn-save");
+  btn.className = "btn" + (isSaved ? " btn-saved" : "");
+  btn.innerHTML = isSaved ? '<span class="btn-icon">✓</span> Mentve' : '<span class="btn-icon">🔖</span> Mentés';
+}
+
+function renderSavedList() {
+  const el = document.getElementById("saved-list");
+  if (!saved.length) {
+    el.innerHTML = '<div class="saved-empty">Még nincs mentett tipped.<br>Nyomd meg a 🔖 gombot egy tippnél.</div>';
+    return;
+  }
+  el.innerHTML = saved.map(s => `
+    <div class="saved-item">
+      ${s.text}
+      <div class="saved-item-meta">${CAT_LABELS[s.cat] || s.cat} · ${s.source}</div>
+    </div>
+  `).join("");
+}
+
+function filterCat(el) {
+  currentFilter = el.dataset.cat;
+  currentIdx = 0;
+  document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderTip();
+}
+
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  document.getElementById("nav-" + name).classList.add("active");
+  if (name === "saved") renderSavedList();
+}
+
+const days = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
+const months = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+const now = new Date();
+document.getElementById("header-date").textContent =
+  `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}.`;
+
+// Napi tipp: minden nap más tipp az index alapján
+const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+currentIdx = dayOfYear % TIPS.length;
+
+renderTip();
+
+// PWA Install Prompt
+let deferredPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById("install-btn");
+  if (btn) btn.classList.add("visible");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  const btn = document.getElementById("install-btn");
+  if (btn) btn.classList.remove("visible");
+});
+
+function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    const btn = document.getElementById("install-btn");
+    if (btn) btn.classList.remove("visible");
   });
 }
 
-var S={days:5,people:2,children:0,luggage:'carry-on',trip:'',climate:'warm',extras:{},filterCat:'all',categories:{}};
-var collapsed={};
-
-function adjust(k,d){
-  var limits={days:[1,60],people:[1,20],children:[0,10]};
-  var lim=limits[k];
-  S[k]=Math.max(lim[0],Math.min(lim[1],S[k]+d));
-  document.getElementById(k+'-val').value=S[k];
-  if(k==='days')document.getElementById('days-label').textContent=S[k]+' night'+(S[k]===1?'':'s');
-  if(k==='people')document.getElementById('people-label').textContent=S[k]===1?'adult':'adults';
-}
-function selectLug(el){document.querySelectorAll('.lug-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');S.luggage=el.dataset.lug;}
-function selectTrip(el){document.querySelectorAll('.trip-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');S.trip=el.dataset.trip;document.getElementById('btn-s2').disabled=false;}
-function selectClimate(el){document.querySelectorAll('.clim-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');S.climate=el.dataset.c;}
-function toggleExtra(el){el.classList.toggle('on');var k=el.dataset.key;S.extras[k]=el.classList.contains('on');document.getElementById('chk-'+k).textContent=el.classList.contains('on')?'✓':'';}
-function goStep(n){[1,2,3,4].forEach(i=>{var el=document.getElementById('s'+i);if(el)el.classList.add('hidden');var dot=document.querySelector('[data-s="'+i+'"]');if(dot){dot.classList.remove('active','done');}});var el=document.getElementById('s'+n);if(el)el.classList.remove('hidden');document.querySelectorAll('.step-dot').forEach(d=>{var si=parseInt(d.dataset.s);if(si<n)d.classList.add('done');else if(si===n)d.classList.add('active');});window.scrollTo({top:0,behavior:'smooth'});}
-
-function buildList(){
-  var d=S.days,p=S.people,cl=S.climate,ex=S.extras,lug=S.luggage,trip=S.trip;
-  var cats={};
-  function add(cat,name,q){if(!cats[cat])cats[cat]=[];cats[cat].push({id:cat+'_'+cats[cat].length,name:name,qty:q||'',checked:false});}
-  var clothDays=lug==='carry-on'?Math.min(d,7):d;
-  add('Documents','Passport / national ID','');add('Documents','Flight / train tickets','');add('Documents','Travel insurance documents','');add('Documents','Hotel & booking confirmations','');add('Documents','Emergency contacts list','');
-  if(trip==='business')add('Documents','Business cards','');
-  add('Money & Cards','Credit & debit cards','');add('Money & Cards','Local cash',d+' days');add('Money & Cards','Travel wallet / money belt','');
-  if(trip==='beach'){add('Clothing','Swimsuit',Math.min(3,p+1)+'×');add('Clothing','Beach cover-up / sarong','');add('Clothing','Light summer tops',Math.ceil(clothDays/2)+'×');add('Clothing','Shorts / light trousers','');}
-  else if(trip==='bike'){add('Clothing','Cycling jersey',Math.ceil(clothDays/2)+'×');add('Clothing','Cycling bib shorts',Math.ceil(clothDays/2)+'×');add('Clothing','Casual clothes (off-bike)','2×');add('Clothing','Windproof jacket','');add('Clothing','Rain jacket','');}
-  else if(trip==='mountain'){add('Clothing','Moisture-wicking base layer','2×');add('Clothing','Insulating mid-layer','1×');add('Clothing','Waterproof shell jacket','');add('Clothing','Trekking pants','2×');add('Clothing','Camp / hut casual clothes','');}
-  else if(trip==='business'){add('Clothing','Business suit / blazer','');add('Clothing','Dress shirts / blouses',d+'×');add('Clothing','Dress pants / skirt','2×');add('Clothing','Smart casual outfit','');}
-  else if(trip==='roadtrip'){add('Clothing','Comfortable everyday clothes',clothDays+' sets');add('Clothing','Warm layer / hoodie','');add('Clothing','Rainproof jacket','');}
-  else{add('Clothing','Casual tops',Math.ceil(clothDays/2)+'×');add('Clothing','Comfortable pants / jeans','2×');add('Clothing','Light jacket / cardigan','');}
-  add('Clothing','Underwear',clothDays+' pairs');add('Clothing','Socks',clothDays+' pairs');
-  if(cl==='cold'||cl==='variable'){add('Clothing','Warm coat / jacket','');add('Clothing','Gloves & scarf','');add('Clothing','Thermal underlayer','');}
-  if(ex.formal){add('Clothing','Smart evening outfit','');add('Clothing','Dress shoes','');}
-  if(ex.gym)add('Clothing','Gym / workout clothes','2×');
-  if(trip==='bike'){add('Footwear','Cycling shoes','');add('Footwear','Casual shoes','');add('Footwear','Sandals','');}
-  else if(trip==='mountain'){add('Footwear','Hiking boots (broken in!)','');add('Footwear','Camp sandals / crocs','');if(cl==='cold')add('Footwear','Gaiters','');}
-  else if(trip==='beach'){add('Footwear','Flip flops / sandals','');add('Footwear','Water shoes','');add('Footwear','Walking shoes','');}
-  else if(trip==='business'){add('Footwear','Dress shoes','');add('Footwear','Smart casual shoes','');}
-  else{add('Footwear','Comfortable walking shoes','');add('Footwear','Sandals / light shoes','');if(cl==='cold')add('Footwear','Waterproof boots','');}
-  add('Toiletries','Toothbrush + toothpaste','');add('Toiletries','Deodorant','');add('Toiletries','Shampoo & conditioner',lug==='carry-on'?'(100ml)':'');add('Toiletries','Body wash / soap','');add('Toiletries','Razor + shaving gel','');add('Toiletries','Moisturiser / lip balm','');add('Toiletries','Perfume / cologne',lug==='carry-on'?'(≤100ml)':'');
-  if(trip==='beach'||cl==='hot'||cl==='warm'){add('Toiletries','Sunscreen SPF 50+','');add('Toiletries','After-sun lotion','');}
-  if(S.children>0){add('Toiletries','Kids shampoo & wash','');add('Toiletries','Nappy cream / baby products','');}
-  add('Health & Safety','Travel first aid kit','');add('Health & Safety','Pain relievers (paracetamol/ibuprofen)','');add('Health & Safety','Antihistamines','');add('Health & Safety','Stomach remedies (Imodium etc.)','');add('Health & Safety','Prescription medications',d+'-day supply');add('Health & Safety','Hand sanitiser','');
-  if(trip==='mountain'){add('Health & Safety','Altitude pills (if needed)','');add('Health & Safety','Blister care / moleskin','');add('Health & Safety','Emergency whistle','');}
-  if(ex.medical){add('Health & Safety','Medical devices / equipment','');add('Health & Safety',"Doctor's letter (for customs)",'');}
-  add('Electronics','Phone + charger','');add('Electronics','Power bank','');add('Electronics','Universal travel adapter','');
-  if(ex.work||trip==='business'){add('Electronics','Laptop + charger','');add('Electronics','Laptop bag / sleeve','');add('Electronics','USB hub / dongles','');}
-  if(ex.photography){add('Electronics','Camera body','');add('Electronics','Lenses','2×');add('Electronics','Memory cards (spare)','');add('Electronics','Camera charger + extra battery','');add('Electronics','Tripod / gorilla pod','');}
-  if(trip==='bike'||trip==='mountain'){add('Electronics','GPS device / head unit','');add('Electronics','Headlamp + spare batteries','');}
-  add('Electronics','Earphones / headphones','');
-  if(trip==='bike'){add('Bike Gear','Helmet','');add('Bike Gear','Cycling gloves','');add('Bike Gear','Sunglasses / sports glasses','');add('Bike Gear','Bike lights (front & rear)','');add('Bike Gear','Bike lock','');add('Bike Gear','Water bottles','2×');add('Bike Gear','Saddle bag','');add('Bike Gear','Repair kit (tubes, tyre levers, pump)','');add('Bike Gear','Chain lube + multi-tool','');add('Bike Gear','High-vis vest / rain cape','');}
-  if(trip==='mountain'||ex.hiking){add('Hiking & Outdoors','Trekking poles','');add('Hiking & Outdoors','Navigation (compass + map)','');add('Hiking & Outdoors','Daypack (20–30L)','');add('Hiking & Outdoors','Water bottles / hydration bladder','');add('Hiking & Outdoors','Water purification tablets','');add('Hiking & Outdoors','High-energy snacks / trail mix','');add('Hiking & Outdoors','Sun hat / brimmed cap','');add('Hiking & Outdoors','Sunglasses (UV protection)','');add('Hiking & Outdoors','Buff / neck gaiter','');if(cl==='cold')add('Hiking & Outdoors','Crampons / microspikes','');}
-  if(ex.camping){add('Camping','Tent','');add('Camping','Sleeping bag (appropriate rating)','');add('Camping','Sleeping mat / pad','');add('Camping','Cooking stove + fuel','');add('Camping','Lightweight cookware set','');add('Camping','Cutlery set','');add('Camping','Food supplies',d+' days');add('Camping','Lighter / matches','');add('Camping','Lantern / camp light','');}
-  if(ex.water||trip==='beach'){add('Water & Beach','Beach towel',p+'×');add('Water & Beach','Waterproof dry bag','');add('Water & Beach','Snorkeling mask + fins (or rent)','');add('Water & Beach','Beach bag / tote','');if(ex.water){add('Water & Beach','Rash guard / UV shirt','');add('Water & Beach','Waterproof phone case','');}}
-  if(trip==='sightseeing'){add('Day Bag','Daypack (15–20L)','');add('Day Bag','Reusable water bottle','');add('Day Bag','Portable umbrella','');add('Day Bag','Sunglasses','');add('Day Bag','Compact guidebook / offline maps','');}
-  else if(trip!='bike'&&trip!='mountain'){add('Day Bag','Daypack / shoulder bag','');add('Day Bag','Reusable water bottle','');add('Day Bag','Compact umbrella','');add('Day Bag','Sunglasses','');}
-  if(S.children>0){add('Kids Essentials','Favourite toy / comfort item','');add('Kids Essentials','Kids first aid & medicines','');add('Kids Essentials','Nappies / pull-ups (if needed)',d+' days');add('Kids Essentials','Kids sunscreen SPF 50+','');add('Kids Essentials','Activity book / colouring kit','');add('Kids Essentials','Snacks for travel day','');add('Kids Essentials','Change of clothes in hand luggage','');}
-  add('Miscellaneous','Luggage lock','');add('Miscellaneous','Luggage tag with contact info','');add('Miscellaneous','Reusable shopping bag','');add('Miscellaneous','Laundry bag','');if(d>7)add('Miscellaneous','Travel laundry soap sheets','');add('Miscellaneous','Snacks for travel day','');add('Miscellaneous','Travel pillow (long flights)','');add('Miscellaneous','Eye mask & earplugs','');
-  S.categories=cats;S.filterCat='all';goStep(4);renderList();
-}
-
-function renderList(){
-  var cats=S.categories,all=0,done=0;
-  Object.values(cats).forEach(items=>items.forEach(i=>{all++;if(i.checked)done++;}));
-  var pct=all>0?Math.round(done/all*100):0;
-  document.getElementById('prog-fill').style.width=pct+'%';
-  document.getElementById('summary-bar').innerHTML='<div class="s-card"><div class="s-val">'+pct+'%</div><div class="s-lbl">packed</div></div><div class="s-card"><div class="s-val">'+done+'/'+all+'</div><div class="s-lbl">items checked</div></div><div class="s-card"><div class="s-val">'+S.days+'d / '+S.people+'p</div><div class="s-lbl">trip size</div></div>';
-  var catKeys=Object.keys(cats);
-  var html='<button class="filter-btn'+(S.filterCat==='all'?' active':'')+'" onclick="setFilter(\'all\')">All</button>';
-  catKeys.forEach(k=>{html+='<button class="filter-btn'+(S.filterCat===k?' active':'')+'" onclick="setFilter(\''+k+'\')">'+(k.length>12?k.split(' ')[0]:k)+'</button>';});
-  document.getElementById('filter-row').innerHTML=html;
-  var icons={Documents:'📄','Money & Cards':'💳',Clothing:'👕',Footwear:'👟',Toiletries:'🪥','Health & Safety':'💊',Electronics:'🔌','Bike Gear':'🚴','Hiking & Outdoors':'🥾',Camping:'⛺','Water & Beach':'🏄','Day Bag':'🎒','Kids Essentials':'🍼',Miscellaneous:'📦'};
-  var toShow=S.filterCat==='all'?catKeys:[S.filterCat],out='';
-  toShow.forEach(k=>{
-    var items=cats[k],catDone=items.filter(i=>i.checked).length,isCol=collapsed[k];
-    out+='<div class="cat-block"><div class="cat-header" onclick="toggleCat(\''+k+'\')">';
-    out+='<span class="cat-icon">'+(icons[k]||'•')+'</span><span class="cat-name">'+k+'</span><span class="cat-count">'+catDone+'/'+items.length+'</span><span class="cat-toggle">'+(isCol?'▶':'▼')+'</span></div>';
-    if(!isCol){
-      out+='<div class="item-list">';
-      items.forEach(function(item){
-        out+='<div class="item-row'+(item.checked?' checked':'')+'" id="row-'+item.id+'">';
-        out+='<input type="checkbox" '+(item.checked?'checked':'')+' onchange="toggleItem(\''+k+'\',\''+item.id+'\')">';
-        out+='<span class="i-name">'+item.name+'</span>';
-        if(item.qty)out+='<span class="i-qty">'+item.qty+'</span>';
-        out+='<span class="del-btn" onclick="removeItem(\''+k+'\',\''+item.id+'\')">✕</span></div>';
-      });
-      out+='<div class="add-item-row"><input class="add-item-input" id="add-'+k+'" placeholder="Add custom item..." onkeydown="if(event.key===\'Enter\')addItem(\''+k+'\')"><button class="add-item-btn" onclick="addItem(\''+k+'\')">Add</button></div></div>';
-    }
-    out+='</div>';
-  });
-  document.getElementById('checklist-body').innerHTML=out;
-}
-
-function setFilter(k){S.filterCat=k;renderList();}
-function toggleCat(k){collapsed[k]=!collapsed[k];renderList();}
-function toggleItem(cat,id){var item=S.categories[cat].find(i=>i.id===id);if(item)item.checked=!item.checked;renderList();}
-function removeItem(cat,id){S.categories[cat]=S.categories[cat].filter(i=>i.id!==id);renderList();}
-function addItem(cat){var inp=document.getElementById('add-'+cat);var val=inp.value.trim();if(!val)return;S.categories[cat].push({id:cat+'_'+Date.now(),name:val,qty:'',checked:false});inp.value='';renderList();}
-function resetAll(){
-  S={days:5,people:2,children:0,luggage:'carry-on',trip:'',climate:'warm',extras:{},filterCat:'all',categories:{}};collapsed={};
-  document.querySelectorAll('.lug-card').forEach(c=>c.classList.remove('selected'));
-  document.querySelector('[data-lug="carry-on"]').classList.add('selected');
-  document.querySelectorAll('.trip-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('btn-s2').disabled=true;
-  document.querySelectorAll('.clim-btn').forEach(b=>b.classList.remove('sel'));
-  document.querySelector('[data-c="warm"]').classList.add('sel');
-  document.querySelectorAll('.toggle-item').forEach(t=>{t.classList.remove('on');t.querySelector('.toggle-check').textContent='';});
-  document.getElementById('days-val').value='5';document.getElementById('people-val').value='2';document.getElementById('children-val').value='0';
-  document.getElementById('days-label').textContent='5 nights';document.getElementById('people-label').textContent='adults';
-  goStep(1);
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
 </body>
