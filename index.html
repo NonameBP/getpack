@@ -1,703 +1,561 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#141f36">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FlowSense">
-<title>Masszőr Mentor</title>
-<link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masszőr Mentor · szakmai mentorprogram masszőröknek</title>
+<meta name="description" content="A Masszőr Mentor program: napi tippek appban, 3000+ fős szakmai közösség és mentortartalom masszőröknek, 30 év klinikai tapasztalatból.">
+<link rel="canonical" href="https://masszormentor.hu/">
+<meta property="og:title" content="Masszőr Mentor · szakmai mentorprogram masszőröknek">
+<meta property="og:description" content="Napi tippek, szakmai közösség és mentortartalom masszőröknek. 30 év tapasztalatból.">
+<meta property="og:url" content="https://masszormentor.hu/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{
+    --petrol:#1E5761;
+    --petrol-deep:#123A42;
+    --honey:#E8A64B;
+    --honey-soft:#F4D8AE;
+    --cream:#FBF8F2;
+    --card:#FFFFFF;
+    --ink:#1C2B2E;
+    --slate:#5C6F72;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Karla',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --shadow:0 18px 44px rgba(18,58,66,.16);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(30,87,97,.12)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--petrol);text-decoration:none}
+  .brand span{color:var(--honey)}
+  .nav-links{display:flex;gap:22px;align-items:center;font-size:14.5px;font-weight:500}
+  .nav-links a{text-decoration:none;color:var(--slate)}
+  .nav-links a:hover{color:var(--petrol)}
+  .nav a.cta-mini{
+    font-weight:700;font-size:14px;text-decoration:none;
+    background:var(--petrol);color:#fff;padding:10px 18px;border-radius:999px;
+    transition:background .2s ease}
+  .nav a.cta-mini:hover{background:var(--petrol-deep)}
+  @media (max-width:680px){.nav-links a:not(.cta-mini){display:none}}
 
-  :root {
-    --navy:       #1E2D52;
-    --navy-deep:  #141d36;
-    --navy-mid:   #2B3A6B;
-    --navy-light: #EBEEf7;
-    --gold:       #B8960C;
-    --gold-light: #FDF6DC;
-    --white:      #FFFFFF;
-    --bg:         #F5F6FA;
-    --card:       #FFFFFF;
-    --text:       #0F172A;
-    --text-muted: #475569;
-    --text-hint:  #94A3B8;
-    --border:     rgba(30,45,82,0.08);
-    --shadow-sm:  0 2px 12px rgba(30,45,82,0.07);
-    --shadow-md:  0 6px 28px rgba(30,45,82,0.12);
-    --radius:     20px;
-    --radius-sm:  14px;
-  }
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(160deg,var(--petrol-deep) 0%,var(--petrol) 70%);color:var(--cream);
+    padding:76px 0 92px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;
+    border-radius:50%;background:radial-gradient(circle,rgba(232,166,75,.22),transparent 65%)}
+  .hero-inner{position:relative;z-index:2;max-width:720px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);margin-bottom:18px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,54px);line-height:1.12;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--honey)}
+  .lede{font-size:18px;color:rgba(251,248,242,.85);max-width:54ch;margin-bottom:32px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;
+    padding:15px 28px;border-radius:999px;transition:transform .18s ease,background .2s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--honey);color:var(--petrol-deep)}
+  .btn-primary:hover{background:var(--honey-soft)}
+  .btn-ghost{border:1.5px solid rgba(251,248,242,.4);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--honey);color:var(--honey)}
+  .hero-note{margin-top:18px;font-family:var(--mono);font-size:12.5px;color:rgba(251,248,242,.65)}
 
-  html, body {
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+  /* ---------- program pillars ---------- */
+  section{padding:84px 0}
+  .sec-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--petrol);margin-bottom:12px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:16px}
+  .sec-lede{color:var(--slate);max-width:62ch;margin-bottom:44px}
 
-  #app {
-    max-width: 430px;
-    margin: 0 auto;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 90px;
-  }
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pillar{background:var(--card);border-radius:var(--radius);padding:32px 28px;border:1px solid rgba(30,87,97,.1);
+    display:flex;flex-direction:column}
+  .pillar .tag{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    display:inline-block;padding:4px 11px;border-radius:999px;margin-bottom:16px;align-self:flex-start}
+  .tag-free{color:var(--petrol);background:rgba(30,87,97,.09)}
+  .tag-soon{color:#8A5A13;background:rgba(232,166,75,.18)}
+  .pillar h3{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--petrol);margin-bottom:10px}
+  .pillar p{font-size:15px;color:var(--slate);flex:1;margin-bottom:20px}
+  .pillar a.plink{font-weight:700;font-size:15px;color:var(--petrol);text-decoration:none}
+  .pillar a.plink:hover{color:var(--honey)}
+  .pillar.featured{background:linear-gradient(165deg,#FDF3E2,var(--honey-soft));border-color:rgba(232,166,75,.5)}
 
-  /* INSTALL BUTTON */
-  #install-btn {
-    display: none;
-    position: fixed;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--navy);
-    color: white;
-    border: none;
-    border-radius: 100px;
-    padding: 14px 28px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(30,45,82,0.35);
-    z-index: 100;
-    white-space: nowrap;
-    font-family: inherit;
-  }
-  #install-btn.visible { display: block; animation: slideup 0.3s ease; }
-  @keyframes slideup { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+  /* ---------- app strip ---------- */
+  .app-strip{background:var(--petrol);color:var(--cream);border-radius:28px;padding:52px 48px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .app-strip h2{color:var(--cream)}
+  .app-strip .sec-eyebrow{color:var(--honey)}
+  .app-strip p{color:rgba(251,248,242,.85);margin-bottom:24px}
+  .app-strip p.ios-note{font-size:13.5px;color:rgba(251,248,242,.65);margin:16px 0 0}
+  .phone{width:min(250px,76vw);margin:0 auto;background:#0E2A30;border-radius:34px;padding:12px;
+    box-shadow:var(--shadow);border:1px solid rgba(251,248,242,.14)}
+  .phone-screen{background:var(--cream);border-radius:24px;overflow:hidden}
+  .p-head{background:var(--petrol-deep);color:var(--cream);padding:14px 16px;font-family:var(--serif);font-size:15px;font-weight:600}
+  .p-head small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);margin-top:2px}
+  .p-tip{padding:15px 16px;border-bottom:1px solid rgba(30,87,97,.1)}
+  .p-cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);
+    background:rgba(30,87,97,.08);display:inline-block;padding:3px 8px;border-radius:999px;margin-bottom:7px}
+  .p-txt{font-size:12.5px;line-height:1.5;color:var(--ink)}
+  .p-more{padding:12px 16px;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--slate)}
 
-  /* HEADER */
-  .header {
-    background: linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 50%, var(--navy-mid) 100%);
-    padding: 1.5rem 1.25rem 2.25rem;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    border-radius: 0 0 32px 32px;
-    margin-bottom: 1.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .header::after {
-    content: '';
-    position: absolute;
-    bottom: -30px; right: -30px;
-    width: 160px; height: 160px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-  }
-  .header-brand {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 26px;
-    font-weight: 600;
-    color: var(--white);
-    letter-spacing: 0.3px;
-    line-height: 1.2;
-  }
-  .header-date {
-    font-size: 12px;
-    color: rgba(255,255,255,0.5);
-    margin-top: 6px;
-    letter-spacing: 0.02em;
-  }
+  /* ---------- community ---------- */
+  .community{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+  .community .num{font-family:var(--serif);font-size:60px;font-weight:600;color:var(--honey);line-height:1}
+  .community .num-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-top:6px}
+  .community-cta{text-align:center}
+  .community-cta .btn-primary{background:var(--petrol);color:#fff}
+  .community-cta .btn-primary:hover{background:var(--petrol-deep)}
 
-  /* VIEWS */
-  .view { display: none; padding: 0 1.1rem; flex: 1; }
-  .view.active { display: block; }
+  /* ---------- about ---------- */
+  .about-band{background:var(--card);border-top:1px solid rgba(30,87,97,.1);border-bottom:1px solid rgba(30,87,97,.1)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .about-card{background:var(--cream);border-radius:var(--radius);padding:32px;border:1px solid rgba(30,87,97,.1)}
+  .about-card ul{list-style:none}
+  .about-card li{padding:10px 0;border-bottom:1px solid rgba(30,87,97,.08);font-size:15px}
+  .about-card li:last-child{border-bottom:none}
+  .about-card li::before{content:"— ";color:var(--honey);font-weight:700}
 
-  /* DAILY LABEL */
-  .daily-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-  }
-  .daily-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-    animation: pulse 2.5s infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  /* ---------- mentor / waitlist ---------- */
+  .mentor{background:linear-gradient(160deg,var(--petrol-deep),var(--petrol));color:var(--cream);
+    border-radius:28px;padding:60px 48px;text-align:center;position:relative;overflow:hidden}
+  .mentor::before{content:"";position:absolute;left:-120px;bottom:-120px;width:340px;height:340px;
+    border-radius:50%;background:radial-gradient(circle,rgba(232,166,75,.2),transparent 65%)}
+  .mentor>*{position:relative}
+  .mentor h2{color:var(--cream)}
+  .mentor .sec-eyebrow{color:var(--honey)}
+  .mentor p{color:rgba(251,248,242,.85);max-width:56ch;margin:0 auto 30px}
 
-  /* TIP CARD */
-  .tip-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 1.6rem 1.4rem;
-    margin-bottom: 1rem;
-    box-shadow: var(--shadow-md);
-    position: relative;
-    border-top: 3px solid var(--navy);
-  }
-  .tip-card::before {
-    content: '“';
-    position: absolute;
-    top: 6px; right: 14px;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 90px;
-    color: var(--navy-light);
-    line-height: 1;
-    pointer-events: none;
-  }
-  .tip-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.1rem;
-  }
-  .cat-badge {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 100px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-  }
-  .cat-szemlelet { background: var(--navy-light); color: var(--navy); }
-  .cat-anatomia  { background: var(--navy-light); color: var(--navy-mid); }
-  .cat-lelki     { background: var(--navy-light); color: var(--navy); }
-  .cat-vendeg    { background: var(--gold-light); color: var(--gold); }
+  .mentor p.adv-sub{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--honey-soft);margin:-6px auto 18px}
+  .pod{max-width:820px;margin-top:28px}
+  .btn-pod{margin-top:22px;background:var(--petrol);color:#fff}
+  .btn-pod:hover{background:var(--petrol-deep)}
+  /* ---------- meditation ---------- */
+  .medit{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .video{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--petrol-deep)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .medit-cap{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+  @media (max-width:820px){.medit{grid-template-columns:1fr;gap:28px}}
 
-  .tip-source { font-size: 11px; color: var(--text-hint); font-style: italic; }
+  /* ---------- signup form ---------- */
+  .signup{max-width:440px;margin:0 auto}
+  .signup form{display:flex;flex-direction:column;gap:12px;margin:0}
+  .signup input[type=email]{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:#fff;
+    border:1.5px solid transparent;border-radius:999px;padding:15px 22px;outline:none}
+  .signup input[type=email]:focus{border-color:var(--honey)}
+  .signup .ml-error input{border-color:#E4572E}
+  .signup button{width:100%;font-family:var(--sans);font-weight:700;font-size:16px;cursor:pointer;border:0;
+    border-radius:999px;padding:15px 22px;background:var(--honey);color:var(--petrol-deep)}
+  .signup button.primary:hover{background:var(--honey-soft)}
+  .signup .ml-form-embedSubmitLoad{display:inline-block;width:18px;height:18px;border-radius:50%;
+    border:3px solid var(--petrol-deep);border-right-color:transparent;animation:mlspin 1s linear infinite}
+  @keyframes mlspin{to{transform:rotate(360deg)}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .signup .ml-form-successContent h4{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--honey);margin-bottom:8px}
+  .mentor .signup .ml-form-successContent p{margin-bottom:0}
+  .mentor p.signup-note{font-size:13.5px;color:rgba(251,248,242,.65);margin:22px auto 0}
+  .signup-note a{color:inherit}
 
-  .tip-text {
-    font-size: 19px;
-    line-height: 1.75;
-    color: var(--text);
-    margin-bottom: 1.25rem;
-    font-weight: 400;
-    position: relative;
-    z-index: 1;
-  }
-  .tip-number { font-size: 11px; color: var(--text-hint); text-align: right; letter-spacing: 0.05em; }
+  footer{background:var(--petrol-deep);color:rgba(251,248,242,.75);padding:40px 0;font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--honey);text-decoration:none}
+  footer a:hover{text-decoration:underline}
 
-  /* DOTS */
-  .dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 1.1rem; }
-  .dot {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: rgba(30,45,82,0.2);
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .dot.active { background: var(--navy); width: 22px; border-radius: 3px; }
+  :focus-visible{outline:3px solid var(--honey);outline-offset:2px;border-radius:4px}
 
-  /* BUTTONS */
-  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.75rem; }
-  .btn {
-    background: var(--navy-light);
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 15px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--navy);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.2s;
-    -webkit-tap-highlight-color: transparent;
-    font-family: inherit;
+  @media (max-width:860px){
+    .pillars{grid-template-columns:1fr}
+    .app-strip,.community,.about-grid{grid-template-columns:1fr}
+    .hero{padding:56px 0 64px}
+    section{padding:60px 0}
+    .app-strip,.mentor{padding:40px 26px}
   }
-  .btn:active { transform: scale(0.97); }
-  .btn.btn-saved { background: var(--navy); color: var(--white); box-shadow: 0 4px 16px rgba(30,45,82,0.28); }
-
-  /* CATEGORIES */
-  .section-label {
-    font-size: 10px; font-weight: 700;
-    color: var(--text-hint);
-    margin-bottom: 0.85rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  /* ---------- évtervező ---------- */
+  .evt{background:linear-gradient(160deg,var(--petrol-deep),var(--petrol));color:var(--cream);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+  .evt p,.evt h2,.evt h3{text-wrap:balance}
+  .evt .nb{white-space:nowrap}
+  .evt-top{display:grid;grid-template-columns:1fr 230px;gap:48px;align-items:center;padding:56px 56px 40px}
+  .evt h2,.evt h3{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.600vw,50px);line-height:1.12;color:var(--cream)}
+  .evt h2{margin-bottom:16px}
+  .evt-hook{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.900vw,31px);line-height:1.25;color:var(--honey);margin-bottom:24px}
+  .evt-q{font-size:19px;line-height:1.5;color:rgba(251,248,242,.92);margin-bottom:8px}
+  .evt-leaf{background:var(--cream);color:var(--petrol-deep);border-radius:20px;overflow:hidden;text-align:center;transform:rotate(3deg);box-shadow:0 22px 44px rgba(0,0,0,.32)}
+  .evt-leaf-top{background:var(--honey);font-weight:700;font-size:17px;padding:12px}
+  .evt-leaf-day{font-family:var(--serif);font-weight:600;font-size:112px;line-height:1;padding:18px 0 8px}
+  .evt-leaf-sub{font-weight:700;font-size:16px;line-height:1.4;padding-bottom:20px;color:var(--petrol)}
+  .evt-warn{background:var(--honey);color:var(--petrol-deep);font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.500vw,26px);line-height:1.35;text-align:center;padding:24px 40px}
+  .evt-mid{padding:48px 56px 44px;text-align:center}
+  .evt h3{margin-bottom:18px}
+  .evt-lead{font-size:18px;color:rgba(251,248,242,.85);margin-bottom:24px}
+  .evt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .evt-card{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:28px 22px;font-size:17px;line-height:1.45}
+  .evt-card b{color:var(--petrol)}
+  .evt-card svg{width:132px;height:auto;margin:0 auto 18px;display:block}
+  .evt-join{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center;background:rgba(0,0,0,.2);padding:44px 56px}
+  .evt-price{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.200vw,46px);line-height:1.1;color:var(--honey);margin-bottom:14px}
+  .evt-price span{display:block;font-family:var(--sans);font-weight:500;font-size:17px;color:var(--cream);margin-bottom:4px}
+  .evt-member{display:inline-block;background:var(--honey);color:var(--petrol-deep);border-radius:14px;padding:10px 18px;font-size:17px;line-height:1.35;margin-bottom:16px}
+  .evt-member b{display:block;font-family:var(--serif);font-size:26px}
+  .evt-call{font-weight:700;font-size:17px;margin-bottom:18px}
+  .evt .signup{max-width:none;margin:0}
+  .evt .signup-note{font-size:13.500px;color:rgba(251,248,242,.75);margin-top:14px}
+  @media (max-width:860px){
+    .evt-top{grid-template-columns:1fr;gap:34px;padding:38px 24px 38px}
+    .evt-leaf{width:190px;margin:0 auto}
+    .evt-leaf-day{font-size:92px}
+    .evt-warn{padding:22px 24px}
+    .evt-mid{padding:38px 24px}
+    .evt-cards{grid-template-columns:1fr;gap:14px}
+    .evt-join{grid-template-columns:1fr;gap:28px;padding:36px 24px}
   }
-  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
-  .cat-chip {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 14px 12px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    transition: all 0.2s;
-    -webkit-tap-highlight-color: transparent;
-    box-shadow: var(--shadow-sm);
-  }
-  .cat-chip.active { border-color: var(--navy); color: var(--navy); background: var(--navy-light); font-weight: 600; }
-  .cat-chip[data-cat="vendeg"].active { border-color: var(--gold); color: var(--gold); background: var(--gold-light); }
-
-  /* SAVED */
-  .saved-empty { text-align: center; padding: 3rem 1rem; color: var(--text-hint); font-size: 15px; line-height: 1.7; }
-  .saved-item {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 1.1rem;
-    margin-bottom: 10px;
-    border-left: 4px solid var(--navy);
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-  }
-  .saved-item-meta { font-size: 11px; color: var(--text-hint); margin-top: 8px; font-style: italic; }
-
-  /* ABOUT */
-  .about-card { background: var(--card); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1rem; box-shadow: var(--shadow-md); }
-  .about-title { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 0.6rem; }
-  .about-text { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
-  .about-author { font-size: 12px; color: var(--text-hint); margin-top: 0.85rem; font-style: italic; }
-  .about-divider { height: 1px; background: var(--border); margin: 1rem 0; }
-  .step-label { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
-
-  /* BOTTOM NAV */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 430px;
-    background: rgba(255,255,255,0.97);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border);
-    display: flex;
-    padding: 10px 0 max(10px, env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 24px rgba(30,45,82,0.07);
-  }
-  .nav-item {
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; gap: 4px; padding: 4px 0;
-    cursor: pointer; color: var(--text-hint);
-    font-size: 11px; font-weight: 600; letter-spacing: 0.03em;
-    transition: color 0.15s; -webkit-tap-highlight-color: transparent;
-    border: none; background: none; font-family: inherit;
-  }
-  .nav-item.active { color: var(--navy); }
-  .nav-icon { font-size: 24px; }
 </style>
 </head>
 <body>
-<div id="app">
-  <div class="header">
-    <div>
-      <div class="header-brand">Masszőr Mentor</div>
-      <div class="header-date" id="header-date"></div>
-    </div>
-    <img src="data:image/png;base64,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" alt="Masszőr Mentor logó" style="width:56px;height:56px;border-radius:12px;object-fit:cover;box-shadow:0 2px 8px rgba(30,45,78,0.15);">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">Masszőr<span>Mentor</span></a>
+    <nav class="nav-links">
+      <a href="#rolam">Ki vagyok én</a>
+      <a href="#program">A program</a>
+      <a href="#app">Az app</a>
+      <a href="#muhely">Műhely</a>
+      <a href="#meditacio">Meditáció</a>
+      <a href="#podcast">Podcast</a>
+      <a class="cta-mini" href="#mentor">Mentortartalom</a>
+    </nav>
   </div>
+</header>
 
-  <!-- HOME -->
-  <div class="view active" id="view-home">
-    <div class="daily-label">
-      <div class="daily-dot"></div>
-      Mai tipp
+<main>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Masszőr Mentor program</p>
+    <h1>Neked is kellene egy kéz, <em>amely vezet?</em></h1>
+    <p class="lede">Vargyas Katalin vagyok, gyógymasszőr. Harminc éve masszírozok. A Masszőr Mentor programban ezt a tudást adom tovább.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#rolam">Megismerlek</a>
+      <a class="btn btn-ghost" href="#program">Megnézem a programot</a>
     </div>
-
-    <div class="tip-card" id="tip-card">
-      <div class="tip-top">
-        <span class="cat-badge" id="tip-badge">Szemlélet</span>
-        <span class="tip-source" id="tip-source">Kata</span>
-      </div>
-      <p class="tip-text" id="tip-text">Töltés...</p>
-      <div class="tip-number" id="tip-number"></div>
-    </div>
-
-    <div class="dots" id="dots"></div>
-
-    <div class="btn-row">
-      <button class="btn" id="btn-save" onclick="toggleSave()">
-        <span class="btn-icon">🔖</span> Mentés
-      </button>
-      <button class="btn" onclick="nextTip()">
-        <span class="btn-icon">↻</span> Következő
-      </button>
-    </div>
-
-    <div class="section-label">Témák</div>
-    <div class="cat-grid">
-      <div class="cat-chip active" data-cat="mind" onclick="filterCat(this)">
-        <span class="cat-chip-icon">✦</span> Összes
-      </div>
-      <div class="cat-chip" data-cat="szemlelet" onclick="filterCat(this)">
-        <span class="cat-chip-icon">💡</span> Szemlélet
-      </div>
-      <div class="cat-chip" data-cat="anatomia" onclick="filterCat(this)">
-        <span class="cat-chip-icon">🫀</span> Anatómia
-      </div>
-      <div class="cat-chip" data-cat="lelki" onclick="filterCat(this)">
-        <span class="cat-chip-icon">🌱</span> Lelki egészség
-      </div>
-      <div class="cat-chip" data-cat="vendeg" onclick="filterCat(this)">
-        <span class="cat-chip-icon">🤝</span> Vendég
-      </div>
-    </div>
+    <p class="hero-note">30 év praxis · 3000+ fős közösség · napi tipp az appban</p>
   </div>
-
-  <!-- SAVED -->
-  <div class="view" id="view-saved">
-    <div class="section-label">Mentett tippek</div>
-    <div id="saved-list">
-      <div class="saved-empty">Még nincs mentett tipped.<br>Nyomd meg a 🔖 gombot egy tippnél.</div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <div class="view" id="view-about">
-    <div class="about-card">
-      <div class="about-title">Mi a FlowSense?</div>
-      <div class="about-text">
-        A FlowSense egy szemlélet, nem technika. Figyeld a változást, kövesd a testet – és a test megmutatja az utat.
-      </div>
-      <div class="about-author">— Kata, gyógymasszőr, 30 év tapasztalat</div>
-    </div>
-
-    <div class="about-card">
-      <div class="about-title">A négy lépés</div>
-      <div class="about-divider"></div>
-      <div style="display:flex;flex-direction:column;gap:0.75rem;">
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">1. Vedd észre</div>
-          <div class="about-text">Mi van most? Érzékeld a test aktuális állapotát ítélet nélkül.</div>
-        </div>
-        <div class="about-divider"></div>
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">2. Kövesd</div>
-          <div class="about-text">Menj a változással. Ne a terveddel, hanem azzal ami éppen történik.</div>
-        </div>
-        <div class="about-divider"></div>
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">3. A változás megtörténik</div>
-          <div class="about-text">Nem te csinálod – a test csinálja. Te csak lehetővé teszed.</div>
-        </div>
-        <div class="about-divider"></div>
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--navy-dark);margin-bottom:2px;">4. Figyeld a változást</div>
-          <div class="about-text">Mit látsz most? A visszajelzés vezeti a következő lépést.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-card">
-      <div class="about-title">A tippekről</div>
-      <div class="about-text">
-        A tippek egy részét Kata írja 30 év klinikai tapasztalatából. Más tippek szakirodalomból, evidence-based forrásokból születnek. Minden tartalom masszőröknek szól, masszőrtől.
-      </div>
-    </div>
-  </div>
-
-  <button id="install-btn" onclick="installApp()">📲 Telepítés a telefonra</button>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="showView('home')">
-      <span class="nav-icon">⌂</span>
-      Ma
-    </button>
-    <button class="nav-item" id="nav-saved" onclick="showView('saved')">
-      <span class="nav-icon">🔖</span>
-      Mentett
-    </button>
-    <button class="nav-item" id="nav-about" onclick="showView('about')">
-      <span class="nav-icon">◎</span>
-      Rólunk
-    </button>
-  </nav>
 </div>
 
-<script>
-const TIPS = [
-  { text: "A masszázshoz kell sok türelem is. Nem egy pillanat alatt keletkeztek a problémás területek. Nem lehet egy kezeléssel mindent megoldani.", cat: "szemlelet", source: "Kata" },
-  { text: "Ha a kliens visszatartja a légzését, valószínűleg így próbál ellenállni a fájdalomnak. A légzés az első visszajelzés, figyeld mindig.", cat: "szemlelet", source: "Kata" },
-  { text: "Minden kezelés más, mert a test soha nem ugyanaz. Neked nem lehet ugyanaz. A masszőr mindig kiolvas valamit, amiről még a vendég sem feltétlenül tud.", cat: "szemlelet", source: "Kata" },
-  { text: "Néha nehéz napod van neked is. Nem baj, engedd hogy ma az ösztöneid vezessenek. Ez pont elég lesz.", cat: "szemlelet", source: "Kata" },
-  { text: "A masszázs nem attól hatékony, hogy bonyolult fogásokat alkalmazol.", cat: "szemlelet", source: "Kata" },
-  { text: "Ne feledd, egy olyan módszert alkalmazol, aminek alapvetően nincs semmilyen mellékhatása. Ez nagy dolog!", cat: "szemlelet", source: "Kata" },
-  { text: "Ha megtaláltál egy problémát, azt fokozatosan próbáld megoldani.", cat: "szemlelet", source: "Kata" },
-  { text: "Tanuld meg felismerni, milyen fogást igényel leginkább a kezelt terület. Felejtsd el a sablonokat.", cat: "szemlelet", source: "Kata" },
-  { text: "Lassabban dolgozz. Ez is technika.", cat: "szemlelet", source: "Kata" },
-  { text: "A legjobb masszőrök nem azok, akik a legtöbbet dolgoznak. A legfigyelmesebbek válnak a legjobbakká.", cat: "szemlelet", source: "Kata" },
-  { text: "Hagyj el minden fogást amit nem érzel hatékonynak. De engedd, hogy átvegyék a helyüket új, hasznos technikák.", cat: "szemlelet", source: "Kata" },
-  { text: "\\", cat: "szemlelet", source: "Kata" },
-  { text: " – nem igaz. A túl erős inger védekezést vált ki, nem lazulást.", cat: "szemlelet", source: "Kata" },
-  { text: "A kezelés nem attól hatékony hogy sokáig tart. Attól hatékony hogy a megfelelő helyen, a megfelelő időben, a megfelelő intenzitással dolgozol.", cat: "szemlelet", source: "Kata" },
-  { text: "Egy kezelés nem old meg mindent. De minden kezelés tesz valamit – ha jól csinálod.", cat: "szemlelet", source: "Kata" },
-  { text: "A rutinból dolgozó masszőr előbb-utóbb elveszíti a vendéget. Nem azért mert rossz – hanem mert a test változik, és ő nem követi.", cat: "szemlelet", source: "Kata" },
-  { text: "A masszőr nem orvos, nem pszichológus, nem dietetikus. Tudd hol a határod – és tartsd be.", cat: "szemlelet", source: "Kata" },
-  { text: "A legjobb dolog amit tehetsz, ha továbbirányítod a vendéget. Nem minden probléma a te kompetenciád.", cat: "szemlelet", source: "Kata" },
-  { text: "Aki hozzád fordul bizalmat ad neked. Ezt meg kell becsülni, alázattal.", cat: "szemlelet", source: "Kata" },
-  { text: "Aki hozzád fordul az a kezedbe teszi az egészségét. Ezt soha ne téveszd szem elől.", cat: "szemlelet", source: "Kata" },
-  { text: "A masszőr munkája nem látványos. Nincs taps, nincs közönség. Csak egy ember, aki jobban érzi magát mikor hazafelé megy.", cat: "szemlelet", source: "Kata" },
-  { text: "Nem minden nap látod az eredményt. De az eredmény ott van – csak a vendég viszi magával.", cat: "szemlelet", source: "Kata" },
-  { text: "A technikát tanulni kell. A figyelmet gyakorolni.", cat: "szemlelet", source: "Kata" },
-  { text: "Ne a problémát keresd. A mintázatot keresd.", cat: "szemlelet", source: "Kata" },
-  { text: "Néha a legjobb fogás az, amit nem végzel el.", cat: "szemlelet", source: "Kata" },
-  { text: "A jó kezelés nem erőből születik, hanem megértésből.", cat: "szemlelet", source: "Kata" },
-  { text: "A türelem nem lassúság. Szakmai eszköz.", cat: "szemlelet", source: "Kata" },
-  { text: "Minden kezelés egy új beszélgetés. Csak nem szavakkal.", cat: "szemlelet", source: "Kata" },
-  { text: "Az érintésednek legyen szándéka. Ne csak iránya.", cat: "szemlelet", source: "Kata" },
-  { text: "Ne arra törekedj, hogy jó masszőr legyél. Arra, hogy minden vendégednek te legyél a megfelelő masszőr.", cat: "szemlelet", source: "Kata" },
-  { text: "A kezed csak azt tudja átadni, ami benned is jelen van.", cat: "szemlelet", source: "Kata" },
-  { text: "A figyelem a legolcsóbb eszköz. Mégis ebből van a legkevesebb.", cat: "szemlelet", source: "Kata" },
-  { text: "A rutin kényelmes. A fejlődés ritkán az.", cat: "szemlelet", source: "Kata" },
-  { text: "Minden vendég más. Ez nem nehézség. Ez a szakma szépsége.", cat: "szemlelet", source: "Kata" },
-  { text: "A fascia nem egy réteg – egy folyamatos hálózat. Amit az egyik ponton csinálsz, messze máshol is érezhető.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A trapézizom feszülése ritkán a trapézizom problémája. Keress szélesebb összefüggéseket.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A légzőizmok – különösen a rekeszizom – szorosan kapcsolódnak a derékfájdalomhoz. A légzés mindig benne van a képben.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A nyaki izmok egy részének eredése a koponya alapján van. A fejfájás és a nyakizom kapcsolata nem véletlen.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A bőr is szövet. Az érintés első rétege – ne menj át rajta azonnal mélyebbre. Figyelj rá.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A levator scapulae az egyik legmakacsabb izom. Krónikus feszülésekor a nyak és a fej egész területére kisugárzó fájdalmat okozhat.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A psoas a test legmélyebb izmai közé tartozik. Összeköti a törzset az alsó végtaggal. Ha rövidül, medenceelőrebillenést okoz.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Feszes hamstring esetén a gastrocnemius és a soleus kompenzálnak. Amit lent érzel, sokszor fentebb kezdődik.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A trapézius és a levator scapulae krónikus feszülése idővel a mellkas előre tolódásához vezet. A vállak kezelése nélkül a mellizmok sem lazulnak.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A trigger pont nem egyenlő a fájdalom helyével. A fájdalom ott jelentkezik ahol kisugárzik – a forrás máshol van.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Az izmok myofasciális láncokban működnek. Nem izoláltan. Ami az egyik izomban történik, a lánc másik végén is érezhető.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A fasciának négy rétege van: bőr alatti, felszínes, mély epimysiális és zsigeri. Mindegyik más struktúrájú és más funkcióval bír.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A laza kötőszövet hialuronsavban gazdag és vízszerető. Ennek megváltozása összefügg a derékfájdalommal.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A sciatic ideg háromdimenziós fasciális valóságban él – nem egy egyszerű húr, hanem komplex struktúra.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A térd nem elszigetelt ízület. A kinetikus lánc átviteli pontja – ami fölötte és alatta van, mind befolyásolja.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A pectoralis minor feszülése a nyak és a váll terhelését növeli. Nem csak mellkasi probléma.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Az anatómiai terminológia folyamatosan változik. Amit 10 éve tanítottak, ma pontosabb leírással rendelkezik.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Két test anatómiailag soha nem azonos. A tankönyv általánosít – a kezed konkrét emberrel dolgozik.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A levator scapulae eredése a C1-C4 nyakcsigolyák haránt nyúlványain van, tapadása a lapocka felső belső szögleténél. Ez magyarázza miért fáj egyszerre a nyak és a lapocka.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A psoas elérése előzetes anatómiai és értékelési tudást igényel. Nem minden esetben célszerű közvetlenül dolgozni rajta.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Az izomtónus kezelés közben folyamatosan változik. Ami egy perccel ezelőtt feszes volt, most más állagú lehet.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A kompenzációs minták felismerése fontosabb mint az elsődleges panasz lokalizálása.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A rekeszizom nem csak légzőizom. Stabilitásban, tartásban és a hasi szervek támasztásában is részt vesz.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A sternocleidomastoideus feszülése fejtámasztáskor alakul ki – képernyőnézés, telefon, olvasás. Ez az egyik legtöbbet terhelt izom ma.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A rhomboidok gyengülése és a levator scapulae feszülése együtt lapocka-instabilitást okoz. A két területet együtt kell kezelni.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A könyök oldalán jelentkező fájdalom sokszor nem a könyöknél kezdődik. A csukló, az alkar és a váll kompenzációja is okozhatja.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A zsírszövet aktív anyagcsere-szövet – nem passzív tömeg. Gyulladásos folyamatokban is részt vesz.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Az idegek különösen érzékenyek a kompresszióra ahol szűk csatornákon, izmokon vagy struktúrák között haladnak át.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A fascia mechanoreceptorokat tartalmaz. Az érintés nemcsak a szövetre hat – az idegrendszerbe is jelzést küld.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Az anatómia nem statikus tudomány. Minden boncolás új variációkat mutat. A test nem illeszkedik mindig a tankönyvhöz.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Amit a kezed érez, azt az agyadnak kell értelmeznie.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A fájdalom intenzitása nem mutatja a probléma súlyosságát.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "Egy izom állapotát a szomszédai is alakítják.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A tested nem izmok gyűjteménye. Egyetlen összefüggő rendszer.", cat: "anatomia", source: "Szakirodalom" },
-  { text: "A masszőr munkája fizikailag megterhelő. Vigyázz magadra legalább annyira, mint a vendégeidre.", cat: "lelki", source: "Kata" },
-  { text: "Ha kimerült vagy, a kezed is azt közvetíti. A vendéged megérzi. A saját feltöltődésed a munkád része.", cat: "lelki", source: "Kata" },
-  { text: "Nem minden fájdalmat tudsz megoldani. Megtanulni elengedni – ez is szakmai készség.", cat: "lelki", source: "Kata" },
-  { text: "A vendég bizalma nem magától jön. Felépíteni évekbe telik, elveszíteni percekbe. Bánj vele tisztelettel.", cat: "lelki", source: "Kata" },
-  { text: "A burnout a segítő szakmák egyik legnagyobb kockázata. Nem gyengeség – figyelmeztető jel. Hallgass rá.", cat: "lelki", source: "Kata" },
-  { text: "Nem kell minden vendéget magaddal hazavinned fejben.", cat: "lelki", source: "Kata" },
-  { text: "A pihenés nem jutalom. A szakmád része.", cat: "lelki", source: "Kata" },
-  { text: "A legjobb döntések közül sokat kipihenten hozol meg.", cat: "lelki", source: "Kata" },
-  { text: "A határaid nem akadályok. Védőkorlátok.", cat: "lelki", source: "Kata" },
-  { text: "A segítés nem önfeláldozás.", cat: "lelki", source: "Kata" },
-  { text: "Ha már csak túlélni akarod a napot, változtatni kell valamin.", cat: "lelki", source: "Kata" },
-  { text: "A rutin fáraszt. A kíváncsiság frissen tart.", cat: "lelki", source: "Kata" },
-  { text: "Nem baj, ha néha nemet mondasz. Baj akkor van, ha soha.", cat: "lelki", source: "Kata" },
-  { text: "Nem a kezed kopik el először ebben a szakmában. Hanem a figyelmed – és akkor kiégsz.", cat: "lelki", source: "Kata" },
-  { text: "Engedd megérkezni a vendéget. Ültesd le, adj időt feloldódni.", cat: "vendeg", source: "Kata" },
-  { text: "Kérdezz, de ne kérdőívezz. Egy jó kérdés többet ér tíz rubrikánál.", cat: "vendeg", source: "Kata" },
-  { text: "Figyelj arra is amit nem mond el. A testbeszéd sokszor előbb elárulja a fájdalmat mint a szavak.", cat: "vendeg", source: "Kata" },
-  { text: "Ne siess az asztalhoz. Ami az első percekben történik, meghatározza az egész kezelést.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég nem tudja hol fáj igazán – csak azt érzi hogy fáj. A te dolgod kideríteni.", cat: "vendeg", source: "Kata" },
-  { text: "Ha a vendég sokat magyaráz, valójában fél. Adj neki időt, ne vágj a szavába.", cat: "vendeg", source: "Kata" },
-  { text: "Az első találkozás nem csak adatgyűjtés – bizalomépítés.", cat: "vendeg", source: "Kata" },
-  { text: "Mondd el mit fogsz csinálni, mielőtt csinálod. A váratlan érintés feszültséget okoz.", cat: "vendeg", source: "Kata" },
-  { text: "Kérdezd meg van-e allergiája – olaj, krém, illat. Amit te megszoksz, a vendégnek új lehet.", cat: "vendeg", source: "Kata" },
-  { text: "Ha gyógyszert szed, tudni kell. Vérhígító, fájdalomcsillapító, vérnyomásgyógyszer – mind befolyásolja a kezelést.", cat: "vendeg", source: "Kata" },
-  { text: "Terhesség esetén az első trimeszter mindig konzultációval kezdődik, nem kezeléssel.", cat: "vendeg", source: "Kata" },
-  { text: "Ha nemrég volt műtéte vagy sérülése, az nem automatikus ellenjavallat – de tudni kell róla.", cat: "vendeg", source: "Kata" },
-  { text: "A kezelés alatt bármikor szólhat ha valami kellemetlen. Ez nem panasz – ez együttműködés.", cat: "vendeg", source: "Kata" },
-  { text: "Utána igyon sokat. Nem azért mert \\", cat: "vendeg", source: "Kata" },
-  { text: " – hanem mert a szövetek munkát végeztek.", cat: "vendeg", source: "Kata" },
-  { text: "Másnap érzékenyebb lehet. Ez normális, nem baj. Ha három nap után is tart, szóljon.", cat: "vendeg", source: "Kata" },
-  { text: "Aznap ne edzzen intenzíven – a test most integrál, ne terheld újra.", cat: "vendeg", source: "Kata" },
-  { text: "Pihenjen legalább 30 percet a kezelés után, mielőtt rohan tovább.", cat: "vendeg", source: "Kata" },
-  { text: "Gondoskodj apróságokról is. Legyen kéznél zsebkendő.", cat: "vendeg", source: "Kata" },
-  { text: "Mindenkiről töröld le a vivőanyagot a kezelés végén. Az olajat különösen gondosan – te sem akarnád hogy a ruhádba szívódjon.", cat: "vendeg", source: "Kata" },
-  { text: "Kínálj vizet a kezelés után. Egy pohár víz több mint gesztus – figyelem.", cat: "vendeg", source: "Kata" },
-  { text: "Legyen kéznél takaró. Aki lazul, könnyen fázik meg – még nyáron is.", cat: "vendeg", source: "Kata" },
-  { text: "A szoba hőmérséklete neked megfelelő, de a vendégnek hideg lehet. Kérdezz rá.", cat: "vendeg", source: "Kata" },
-  { text: "Ha a vendég elalszik, az nem probléma – ez a legnagyobb dicséret.", cat: "vendeg", source: "Kata" },
-  { text: "Halkan zárd be az ajtót. A kezelés vége után még percekig tart az ellazult állapot – ne törd meg hirtelen.", cat: "vendeg", source: "Kata" },
-  { text: "Segíts felkelni ha kell. Aki mélyen ellazult, szédülhet hirtelen felálláskor.", cat: "vendeg", source: "Kata" },
-  { text: "Ne nyomj rögtön a kezébe számlát. Adj egy percet visszatérni a hétköznapokba.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég cipőjének legyen hely. Egy rendezett fogadótér bizalmat épít még mielőtt hozzáérsz.", cat: "vendeg", source: "Kata" },
-  { text: "Ha visszatérő vendég, jegyezd meg ami fontos. Hogy hívják a kutyáját, vagy hogy épp vizsgaidőszak van. Az emberek érzik ha emlékszel rájuk.", cat: "vendeg", source: "Kata" },
-  { text: "Ha a vendég csendben van kezelés közben, ne töltsd ki te a csendet. A csend is része a kezelésnek.", cat: "vendeg", source: "Kata" },
-  { text: "Az utolsó benyomás ugyanolyan fontos mint az első. Ahogy búcsúzol, azt viszik magukkal.", cat: "vendeg", source: "Kata" },
-  { text: "Soha ne minősítsd a vendég fájdalmát, problémáit.", cat: "vendeg", source: "Kata" },
-  { text: "Az együttérzés nem gyengeség, legyen meg benned is.", cat: "vendeg", source: "Kata" },
-  { text: "Tartsd be a megbeszélt kezelési időt. Nem leszel jobb ha mindig tovább masszírozol.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég kíváncsi rád is, de nem a problémáidra.", cat: "vendeg", source: "Kata" },
-  { text: "Nem kell egyszerre három terapeutának lenned. Te a masszőr vagy, maradj a határaidon belül.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég azért jön vissza mert jobban érzi magát, nem azért mert meggyógyult.", cat: "vendeg", source: "Kata" },
-  { text: "Törődj magaddal is. Ami rajtad látszik, az is üzenet a vendégnek.", cat: "vendeg", source: "Kata" },
-  { text: "Amit a vendégtől elvársz, magadtól is várd el.", cat: "vendeg", source: "Kata" },
-  { text: "Nem minden nap leszel 100%-os. Ez nem hiba, ember vagy te is.", cat: "vendeg", source: "Kata" },
-  { text: "Soha ne legyen hideg a kezed. A vendégnek ez mindig kellemetlen.", cat: "vendeg", source: "Kata" },
-  { text: "Az első érintéssel kezdődik a tényleges állapotfelmérés.", cat: "vendeg", source: "Kata" },
-  { text: "A bizalom már az első mondatnál épülni kezd.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég mindig összehasonlít. Akkor is, ha nem mondja.", cat: "vendeg", source: "Kata" },
-  { text: "Néha a legjobb kérdés az, amelyik után csendben maradsz.", cat: "vendeg", source: "Kata" },
-  { text: "Ne ígérj többet, mint amit be tudsz tartani.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég hamarabb megérzi az őszinteséget, mint a szakértelmet.", cat: "vendeg", source: "Kata" },
-  { text: "Ha bizonytalan vagy, mondd ki. Ettől hitelesebb leszel.", cat: "vendeg", source: "Kata" },
-  { text: "A kezelés alatt a vendégnek nem bizonyítani kell. Ellazulni.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég sokszor nem tanácsot akar. Hanem azt, hogy végre valaki figyeljen rá.", cat: "vendeg", source: "Kata" },
-  { text: "A jó kommunikáció már fél kezelés.", cat: "vendeg", source: "Kata" },
-  { text: "A vendég nem azért tér vissza, mert emlékszik minden fogásodra. Hanem mert emlékszik, milyen ember voltál vele.", cat: "vendeg", source: "Kata" },
-];
+<section id="evtervezo">
+  <div class="wrap">
+    <div class="evt">
+      <div class="evt-top">
+        <div>
+          <h2>Évtervező workshop masszőröknek</h2>
+          <p class="evt-hook">Van terved <span class="nb">2027-re</span> vagy csak naptárad?</p>
+          <p class="evt-q">Idén is&nbsp;mindenkinek találtál időpontot, csak magadnak nem?</p>
+          <p class="evt-q">A&nbsp;szabadságod megint a&nbsp;végére maradt, decemberre pedig elfogytál?</p>
+        </div>
+        <div class="evt-leaf">
+          <div class="evt-leaf-top">2027. január</div>
+          <div class="evt-leaf-day">17</div>
+          <div class="evt-leaf-sub">vasárnap este<br>online</div>
+        </div>
+      </div>
 
-const CAT_LABELS = { szemlelet: "Szemlélet", anatomia: "Anatómia", lelki: "Lelki egészség", vendeg: "Vendég" };
-const CAT_CLASS = { szemlelet: "cat-szemlelet", anatomia: "cat-anatomia", lelki: "cat-lelki", vendeg: "cat-vendeg" };
+      <p class="evt-warn">Ha&nbsp;most nem tervezed meg az&nbsp;évedet, jövő&nbsp;decemberben ugyanitt fogsz tartani.</p>
 
-let currentFilter = "mind";
-let filteredTips = [...TIPS];
-let currentIdx = 0;
-let saved = JSON.parse(localStorage.getItem("fs_saved") || "[]");
+      <div class="evt-mid">
+        <h3><span class="nb">Január 17-én</span> este együtt megtervezzük <span class="nb">a 2027-es</span> évedet.</h3>
+        <p class="evt-lead">A&nbsp;workshop végére látni fogod,</p>
+        <div class="evt-cards">
+          <div class="evt-card">
+            <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M12 78v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="25" cy="78" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M12 69v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="25" cy="69" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M42 78v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="55" cy="78" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M42 69v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="55" cy="69" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M42 60v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="55" cy="60" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M42 51v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="55" cy="51" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M72 78v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="85" cy="78" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M72 69v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="85" cy="69" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M72 60v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="85" cy="60" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M72 51v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="85" cy="51" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M72 42v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="85" cy="42" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><path d="M72 33v6a13 5 0 0 0 26 0v-6" fill="#C9862B"/><ellipse cx="85" cy="33" rx="13" ry="5" fill="#E8A64B" stroke="#C9862B" stroke-width="1.500"/><circle cx="99" cy="25" r="17" fill="#E8A64B" stroke="#C9862B" stroke-width="2.500"/><circle cx="99" cy="25" r="12.500" fill="none" stroke="#FBF8F2" stroke-width="1.500"/><text x="99" y="30.500" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="15" fill="#123A42">Ft</text></svg>
+            <p>mennyi <b>bevételre</b> van szükséged</p>
+          </div>
+          <div class="evt-card">
+            <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="28" y="8" width="58" height="80" rx="7" fill="#1E5761"/><rect x="35" y="12" width="47" height="72" rx="4" fill="#fff"/><path d="M43 28h30M43 40h30M43 52h22M43 64h16" stroke="#9FB6B9" stroke-width="3" stroke-linecap="round"/><path d="M23 20h12M23 34h12M23 48h12M23 62h12M23 76h12" stroke="#C9862B" stroke-width="3.500" stroke-linecap="round"/><g transform="rotate(40 88 56)"><rect x="83" y="22" width="11" height="46" fill="#E8A64B"/><rect x="83" y="15" width="11" height="8" rx="2.500" fill="#123A42"/><path d="M83 68h11l-5.500 13z" fill="#F4D8AE"/><path d="M86.700 76.500h3.600L88.500 81z" fill="#123A42"/></g></svg>
+            <p>és&nbsp;milyen <b>továbbképzések</b> férnek bele a&nbsp;jövő&nbsp;évedbe.</p>
+          </div>
+          <div class="evt-card">
+            <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="22" y="14" width="76" height="74" rx="8" fill="#fff" stroke="#1E5761" stroke-width="3"/><path d="M22 34V22a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v12z" fill="#1E5761"/><path d="M40 8v13M80 8v13" stroke="#C9862B" stroke-width="5" stroke-linecap="round"/><rect x="30.0" y="42" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="42.6" y="42" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="55.2" y="42" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="67.8" y="42" width="9" height="9" rx="2" fill="#E8A64B"/><rect x="80.4" y="42" width="9" height="9" rx="2" fill="#E8A64B"/><rect x="30.0" y="55" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="42.6" y="55" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="55.2" y="55" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="67.8" y="55" width="9" height="9" rx="2" fill="#E8A64B"/><rect x="80.4" y="55" width="9" height="9" rx="2" fill="#E8A64B"/><rect x="30.0" y="68" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="42.6" y="68" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="55.2" y="68" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="67.8" y="68" width="9" height="9" rx="2" fill="#D5E0E0"/><rect x="80.4" y="68" width="9" height="9" rx="2" fill="#D5E0E0"/><circle cx="98" cy="78" r="13" fill="#C9862B" stroke="#FBF8F2" stroke-width="3"/><path d="m92 78 4.500 4.500 8-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p>A&nbsp;<b>pihenésed és&nbsp;a&nbsp;szabadságod</b> időpontjai pedig előre bekerülnek a&nbsp;naptáradba.</p>
+          </div>
+        </div>
+      </div>
 
-function getFiltered() {
-  return currentFilter === "mind" ? TIPS : TIPS.filter(t => t.cat === currentFilter);
-}
-
-function renderTip() {
-  filteredTips = getFiltered();
-  if (!filteredTips.length) return;
-  const idx = currentIdx % filteredTips.length;
-  const t = filteredTips[idx];
-  document.getElementById("tip-text").textContent = t.text;
-  document.getElementById("tip-source").textContent = t.source;
-  const badge = document.getElementById("tip-badge");
-  badge.textContent = CAT_LABELS[t.cat];
-  badge.className = "cat-badge " + CAT_CLASS[t.cat];
-  document.getElementById("tip-number").textContent = (idx + 1) + " / " + filteredTips.length;
-  renderDots();
-  updateSaveBtn();
-}
-
-function renderDots() {
-  const container = document.getElementById("dots");
-  const count = Math.min(filteredTips.length, 10);
-  const idx = currentIdx % filteredTips.length;
-  container.innerHTML = Array.from({length: count}, (_, i) =>
-    `<div class="dot${i === idx ? " active" : ""}" onclick="jumpTo(${i})"></div>`
-  ).join("");
-}
-
-function jumpTo(i) { currentIdx = i; renderTip(); }
-
-function nextTip() {
-  filteredTips = getFiltered();
-  currentIdx = (currentIdx + 1) % filteredTips.length;
-  renderTip();
-}
-
-function toggleSave() {
-  filteredTips = getFiltered();
-  const t = filteredTips[currentIdx % filteredTips.length];
-  const key = t.text.substring(0, 40);
-  const idx = saved.findIndex(s => s.key === key);
-  if (idx === -1) {
-    saved.push({ key, text: t.text, cat: t.cat, source: t.source });
-  } else {
-    saved.splice(idx, 1);
-  }
-  localStorage.setItem("fs_saved", JSON.stringify(saved));
-  updateSaveBtn();
-  renderSavedList();
-}
-
-function updateSaveBtn() {
-  filteredTips = getFiltered();
-  const t = filteredTips[currentIdx % filteredTips.length];
-  const key = t.text.substring(0, 40);
-  const isSaved = saved.some(s => s.key === key);
-  const btn = document.getElementById("btn-save");
-  btn.className = "btn" + (isSaved ? " btn-saved" : "");
-  btn.innerHTML = isSaved ? '<span class="btn-icon">✓</span> Mentve' : '<span class="btn-icon">🔖</span> Mentés';
-}
-
-function renderSavedList() {
-  const el = document.getElementById("saved-list");
-  if (!saved.length) {
-    el.innerHTML = '<div class="saved-empty">Még nincs mentett tipped.<br>Nyomd meg a 🔖 gombot egy tippnél.</div>';
-    return;
-  }
-  el.innerHTML = saved.map(s => `
-    <div class="saved-item">
-      ${s.text}
-      <div class="saved-item-meta">${CAT_LABELS[s.cat] || s.cat} · ${s.source}</div>
+      <div class="evt-join">
+        <div>
+          <p class="evt-price"><span>Az&nbsp;ára</span> 15&nbsp;000&nbsp;forint</p>
+          <p class="evt-member">A&nbsp;Svédmasszázs Műhely tagjainak <b>12&nbsp;500&nbsp;forint</b> ha&nbsp;január&nbsp;3., vasárnap éjfélig itt beírják az&nbsp;e-mail címüket</p>
+          <p>Élőben egyszer tartom meg, utána csak a&nbsp;felvételt lehet megvenni.</p>
+        </div>
+        <div>
+          <p class="evt-call">Írd be&nbsp;az&nbsp;e-mail címed január&nbsp;3.,&nbsp;vasárnap éjfélig és&nbsp;neked szólok először, amikor nyílik a&nbsp;jelentkezés.</p>
+          <div id="mlb2-50447917" class="signup ml-form-embedContainer ml-subscribe-form ml-subscribe-form-50447917">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2589596/forms/208125423659254834/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <input aria-label="E-mail címed" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="E-mail címed" autocomplete="email">
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="primary">Érdekel</button>
+                <button disabled="disabled" style="display: none;" type="button" class="loading">
+                  <div class="ml-form-embedSubmitLoad"></div>
+                  <span class="sr-only">Betöltés...</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+          </div>
+          <div class="ml-form-successBody row-success" style="display: none">
+            <div class="ml-form-successContent">
+              <h4>Köszönöm!</h4>
+              <p>Örülök, hogy feliratkoztál. Minden fontos infót e-mailben kapsz, figyeld a postafiókod. Csillagozd meg az azonnali visszaigazolást, és húzd át az Elsődleges mappába. Így biztosan nem maradsz le egyetlen fontos e-mailről sem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+          <p class="signup-note">Ez még nem jelentkezés, nem kell fizetned. Az évtervezőről e-mailben írok. <a href="adatkezeles.html">Adatkezelés</a></p>
+        </div>
+      </div>
     </div>
-  `).join("");
-}
+  </div>
+</section>
 
-function filterCat(el) {
-  currentFilter = el.dataset.cat;
-  currentIdx = 0;
-  document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  renderTip();
-}
+<div class="about-band">
+<section id="rolam" style="padding:70px 0">
+  <div class="wrap about-grid">
+    <div>
+      <p class="sec-eyebrow">Ki vagyok én</p>
+      <h2>Vargyas Katalin</h2>
+      <p style="font-family:var(--mono);font-size:13px;color:var(--slate);margin:-8px 0 18px">gyógymasszőr · egészségfejlesztés MSc</p>
+      <p class="sec-lede" style="margin-bottom:12px">Vargyas Katalin vagyok. Gyógymasszőr harminc éve. 1996-ban kezdtem a szakmai pályámat, azóta szeretek gyógymasszőr lenni.</p>
+      <p class="sec-lede" style="margin-bottom:12px">Dolgoztam kórházban, gyógyfürdőben, sérült gyerekekkel. Több mint tízéves oktatói és vizsgáztatói tapasztalatom van, húsz éve van meg a vállalkozásom, immár főállásban. Tanulók százait oktattam, és írtam alá bizonyítványokat szakmai vizsgák elnökeként.</p>
+      <p class="sec-lede" style="margin-bottom:12px">Nehéz lenne kiszámolni, hány órát álltam a masszázságy mellett, de nem is ez a legfontosabb.</p>
+      <p class="sec-lede" style="margin-bottom:12px">Nem elég csak egymás után végezni a fogásokat. Kell, hogy legyen valami, ami vezet.</p>
+      <p class="sec-lede" style="margin-bottom:12px">Amikor tanuló voltam, az oktatók megfogták a kezünket és az övékére téve együtt gyakoroltuk az adott fogást. Aztán cseréltünk, a kezünkre tették a kezüket, hogy érezzék, mennyire van meg az adott mozdulat.</p>
+      <p class="sec-lede" style="margin-bottom:12px"><strong>Neked is kellene egy kéz, amely vezet? Akkor itt van az enyém. Harminc év gyógymasszőri munkája van benne.</strong></p>
+      <p class="sec-lede" style="margin-bottom:12px">A tudásomat boldogan megosztom veled, hogy te is sikeres és hatékony masszőr legyél, akár évtizedeken keresztül.</p>
+      <p class="sec-lede" style="margin-bottom:12px">Nekem a legfontosabb, hogy aki hozzám fordul, az valóban segítséget kapjon. Legyen az páciens vagy kolléga.</p>
+      <p class="sec-lede" style="margin-bottom:12px">Tőlem távol állnak a nagy ígéretek, nem vagyok akadémia, gyógymasszőr vagyok, aki minden lehetséges területén dolgozott a szakmának. Ezért ha csatlakozol hozzám, egy olyan szemléletmód alapján kapsz tudást, amely nem sablonokon alapszik.</p>
+      <p class="sec-lede" style="margin-bottom:0">A bizalmad fontos nekem.</p>
+    </div>
+    <div>
+      <img src="kata.jpg" alt="Vargyas Katalin gyógymasszőr portréja" style="width:100%;border-radius:20px;box-shadow:var(--shadow);margin-bottom:20px">
+      <div class="about-card">
+      <ul>
+        <li>30 év klinikai gyógymasszőri tapasztalat</li>
+        <li>Egészségfejlesztés MSc (Szeged)</li>
+        <li>Egészségügyi adattudomány MSc (Semmelweis)</li>
+        <li>A Svédmasszázs Műhely alapítója</li>
+        <li>Napi szakmai tippek az appban, folyamatosan bővülő tipptárral</li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
 
-function showView(name) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-  document.getElementById("view-" + name).classList.add("active");
-  document.getElementById("nav-" + name).classList.add("active");
-  if (name === "saved") renderSavedList();
-}
+<section id="program">
+  <div class="wrap">
+    <p class="sec-eyebrow">A program három rétege</p>
+    <h2>Ott kapcsolódsz be, ahol most tartasz.</h2>
+    <p class="sec-lede">A Masszőr Mentor nem egy tanfolyam, hanem egy folyamatos szakmai kíséret. Az alapja ingyenes! Az app és a közösség. Erre épül a mélyebb mentortartalom. Tanfolyamok, webinárok és akár egyéni tanácsadás.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="tag tag-free">Ingyenes</span>
+        <h3>Az app</h3>
+        <p>Rövid, azonnal használható tippek: technika, testhasználat, anatómia, kommunikáció, praxis. Napi egy kis lépés, regisztráció és reklám nélkül.</p>
+        <a class="plink" href="#app">Megnézem az appot →</a>
+      </div>
+      <div class="pillar">
+        <span class="tag tag-free">Ingyenes</span>
+        <h3>A Műhely</h3>
+        <p>Több mint 3000 masszőr zárt Facebook-csoportja. Itt kérdezel, ha elakadsz, és itt látod, hogy mások hogyan oldják meg ugyanazt.</p>
+        <a class="plink" href="#muhely">Megnézem a közösséget →</a>
+      </div>
+      <div class="pillar featured">
+        <span class="tag tag-soon">Hamarosan</span>
+        <h3>Mentortartalom</h3>
+        <p>Mélyebb, rendszerezett tartalom azoknak, akik nem csak tippeket akarnak, hanem fejlődési utat szeretnének. Esetek, teljes témakörök, közvetlen válaszok tőlem.</p>
+        <a class="plink" href="#mentor">Feliratkozom a várólistára →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-const days = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
-const months = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
-const now = new Date();
-document.getElementById("header-date").textContent =
-  `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}.`;
+<section id="app">
+  <div class="wrap">
+    <div class="app-strip">
+      <div>
+        <p class="sec-eyebrow">Az ingyenes belépő</p>
+        <h2>Napi egy tipp, 30 év praxisból.</h2>
+        <p>A Masszőr Mentor app a program alapja. Rövid, gyakorlati tippek, amiket két vendég között is elolvasol. Androidra, iPhone-ra és böngészőbe, ingyen.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=hu.masszormentor.napi">Letöltöm Androidra</a>
+          <a class="btn btn-primary" href="https://masszormentor.app">Letöltöm iPhone-ra</a>
+          <a class="btn btn-ghost" href="https://masszormentor.app">Megnyitom böngészőben</a>
+        </div>
+        <p class="ios-note">iPhone-on: nyisd meg Safariban, a Megosztás gombbal tedd ki a főképernyőre, és ugyanúgy megy, mint egy letöltött app.</p>
+      </div>
+      <div class="phone">
+        <div class="phone-screen">
+          <img src="app-kep.png" alt="A Masszőr Mentor app képernyője a mai tippel" width="540" height="750" style="width:100%;height:auto">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-// Napi tipp: minden nap más tipp az index alapján
-const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-currentIdx = dayOfYear % TIPS.length;
+<section id="muhely">
+  <div class="wrap community">
+    <div>
+      <p class="sec-eyebrow">Svédmasszázs Műhely</p>
+      <h2>Nem kell egyedül csinálnod.</h2>
+      <p class="sec-lede" style="margin-bottom:0">A Műhely a program közösségi tere, egy Facebook-csoport, ahol masszőrök kérdeznek, válaszolnak és tapasztalatot cserélnek. Kezdők és több évtizedes praxissal dolgozók egyaránt. Ingyenes, és az marad.</p>
+    </div>
+    <div class="community-cta">
+      <div class="num">3000+</div>
+      <div class="num-label">masszőr a közösségben</div>
+      <p style="margin-top:22px"><a class="btn btn-primary" href="https://www.facebook.com/groups/1492597541069650/">Csatlakozom a csoporthoz</a></p>
+    </div>
+  </div>
+</section>
 
-renderTip();
+<div class="about-band">
+<section id="meditacio">
+  <div class="wrap">
+    <p class="sec-eyebrow">Meditáció</p>
+    <h2>Reggeli és esti meditáció masszőröknek.</h2>
+    <p class="sec-lede">Masszőröknek készítettem. Itt az oldalon bárki meghallgathatja, ingyen.</p>
+    <div class="medit">
+      <div>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/cIBwqwSjni8" title="Reggeli meditáció masszőröknek" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="medit-cap">Reggeli meditáció</p>
+      </div>
+      <div>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/YO1uZPGajis" title="Esti meditáció masszőröknek" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="medit-cap">Esti meditáció</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
 
-// PWA Install Prompt
-let deferredPrompt = null;
+<section id="podcast">
+  <div class="wrap">
+    <p class="sec-eyebrow">Podcast</p>
+    <h2>Masszőr Mentor podcast</h2>
+    <p class="sec-lede">A podcast epizódjait a YouTube-csatornámon találod.</p>
+    <div class="pod">
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/ANNnGTSZTkk" title="Masszőr Mentor podcast" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <a class="btn btn-pod" href="https://www.youtube.com/@katalinvargyas3973" target="_blank" rel="noopener">Meghallgatom a YouTube-on</a>
+    </div>
+  </div>
+</section>
 
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  const btn = document.getElementById("install-btn");
-  if (btn) btn.classList.add("visible");
-});
 
-window.addEventListener("appinstalled", () => {
-  deferredPrompt = null;
-  const btn = document.getElementById("install-btn");
-  if (btn) btn.classList.remove("visible");
-});
+<section id="mentor">
+  <div class="wrap">
+    <div class="mentor">
+      <p class="sec-eyebrow">Ajándék feliratkozóknak</p>
+      <h2>Lemondási szabályzat ajándékba</h2>
+      <p>Összeállítottam neked három kész lemondási szabályzatot, amiből kiválaszthatod a hozzád illőt. Írd be az e-mail címed és már küldöm is.</p>
 
-function installApp() {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(() => {
-    deferredPrompt = null;
-    const btn = document.getElementById("install-btn");
-    if (btn) btn.classList.remove("visible");
-  });
-}
+      <div id="mlb2-46858752" class="signup ml-form-embedContainer ml-subscribe-form ml-subscribe-form-46858752">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2589596/forms/200694823839073291/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <input aria-label="E-mail címed" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="E-mail címed" autocomplete="email">
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="primary">Kérem szépen</button>
+                <button disabled="disabled" style="display: none;" type="button" class="loading">
+                  <div class="ml-form-embedSubmitLoad"></div>
+                  <span class="sr-only">Betöltés...</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+          </div>
+          <div class="ml-form-successBody row-success" style="display: none">
+            <div class="ml-form-successContent">
+              <h4>Köszönöm!</h4>
+              <p>Örülök, hogy feliratkoztál. Minden fontos infót e-mailben kapsz, figyeld a postafiókod. Csillagozd meg az azonnali visszaigazolást, és húzd át az Elsődleges mappába. Így biztosan nem maradsz le egyetlen fontos e-mailről sem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
+      <p class="signup-note">A csomag mellé havonta egy levelet kapsz tőlem. <a href="adatkezeles.html">Adatkezelés</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Masszőr Mentor · Vargyas Katalin</div>
+    <div>
+      <a href="https://play.google.com/store/apps/details?id=hu.masszormentor.napi">Google Play</a> ·
+      <a href="https://masszormentor.app">Webes app</a> ·
+      <a href="https://www.facebook.com/groups/1492597541069650/">Műhely</a> ·
+      <a href="https://www.youtube.com/@katalinvargyas3973">YouTube</a> ·
+      <a href="adatkezeles.html">Adatkezelés</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MailerLite -->
+<script>
+  function ml_webform_success_46858752() {
+    var $ = ml_jQuery || jQuery;
+    $('.ml-subscribe-form-46858752 .row-success').show();
+    $('.ml-subscribe-form-46858752 .row-form').hide();
+  }
 </script>
+<script>
+  function ml_webform_success_50447917() {
+    var $ = ml_jQuery || jQuery;
+    $('.ml-subscribe-form-50447917 .row-success').show();
+    $('.ml-subscribe-form-50447917 .row-form').hide();
+  }
+</script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
+<script>
+  fetch("https://assets.mailerlite.com/jsonp/2589596/forms/200694823839073291/takel")
+  fetch("https://assets.mailerlite.com/jsonp/2589596/forms/208125423659254834/takel")
+</script>
+
+<!-- GoatCounter -->
+<script data-goatcounter="https://masszormentor.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
 </body>
 </html>
